@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="max-w-[450px] sm:max-w-[600px] lg:max-w-[1000px] mx-auto">
-  <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-6 mt-7 bg-red-500 mx-auto">
+  <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-6 mt-7 mx-auto">
     <div class="">
       {% if item.image %}
         <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-auto object-cover rounded-lg">
@@ -13,13 +13,16 @@
         </div>
       {% endif %}
     </div>
-    <div class="bg-blue-500">
+    <div class="">
       <h3 class="font-bold text-3xl">{{ item.title }}</h3>
       <p class="text-[#717171]">{{ item.get_condition_display }}</p>
-      <p>{{ item.description }}</p>
+      <p class="font-bold mt-4">Description</p>
+      <p class="text-[#717171]">{{ item.description }}</p>
+      <p class="font-bold mt-4">Category</p>
       <p>{{ item.get_category_display }}</p>
+      <p class="font-bold mt-4">Looking for</p>
       <p>{{ item.desired_items }}</p>
-      <a href="" class="inline-block p-3 bg-[#FF5A5F] text-white rounded">Make an offer</a>
+      <a href="" class="inline-block p-3 bg-[#FF5A5F] text-white rounded mt-4">Make an offer</a>
     </div>
   </div>
 </div>

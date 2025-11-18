@@ -25,3 +25,6 @@ def post_item(request):
         form = ListingForm()
     context = {'form':form}
     return render(request, 'listings/post_item.html', context)
+
+def about(request):
+    return render(request, "listings/about.html")
