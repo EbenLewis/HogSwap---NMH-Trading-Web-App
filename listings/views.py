@@ -16,9 +16,10 @@ def item_details(request, slug):
 # @login_required(login_url=reverse_lazy('auth:login'))
 def post_item(request):
     if request.method == 'POST':
-        form = ListingForm(request.POST)
+        form = ListingForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            listing = form.save(commit=False)
+            listing.save()
             return redirect('feed')
     else:
         form = ListingForm()
