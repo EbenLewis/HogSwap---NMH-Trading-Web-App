@@ -1,13 +1,19 @@
 from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.urls import reverse_lazy
+from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
     return render(request, 'listings/feed.html')
 
-def item_details(request):
-    context = {}
+def item_details(request, slug):
+    item = get_object_or_404(Listing, slug=slug)
+    context = {"item":item}
     return render(request, 'listings/item_details.html', context)
 
+# @login_required(login_url=reverse_lazy('auth:login'))
 def post_item(request):
     if request.method == 'POST':
         form = ListingForm(request.POST)

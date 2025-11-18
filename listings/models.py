@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 class Listing(models.Model):
     CATEGORY_CLOTHING = "CLOTHING"
@@ -38,6 +39,12 @@ class Listing(models.Model):
     # image
     posted = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+    slug = models.SlugField(max_length=255, unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
 
     class Meta:
         ordering = ['-posted', '-updated']
