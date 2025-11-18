@@ -4,4 +4,11 @@ from .models import Listing
 class ListingForm(forms.ModelForm):
     class Meta:
         model = Listing
-        fields = ['title', 'description', 'category', 'condition', 'desired_items']
+        fields = [
+            'title',
+            'description',
+            'category',
+            'condition',
+            'desired_items',
+            'image',
+        ]
