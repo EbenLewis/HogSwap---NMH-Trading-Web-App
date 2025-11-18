@@ -22,4 +22,3 @@ def post_item(request):
             return redirect('feed')
     else:
         form = ListingForm()
-
