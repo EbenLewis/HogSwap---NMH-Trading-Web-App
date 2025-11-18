@@ -8,7 +8,17 @@
     {% tailwind_css %}
     <title>Document</title>
 </head>
-<body>
-    {% block content %}{% endblock content %}
+{% block content %}
+<body class="bg-gray-200">
+    <!-- NAVBAR -->
+    <nav class = "flex justify-between items-center p-4 bg-gray-400 text-white font-bold">
+        <a href="/feed">Browse Items</a>    |
+        <a href="/"></a>   |
+        <a href="/"></a>
+    </nav>
+    <hr class=""> <!-- LINE -->
+
+    <!-- This is where child templates will insert content -->
+{% endblock %}
 </body>
 </html>
