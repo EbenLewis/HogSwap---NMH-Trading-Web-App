@@ -10,6 +10,8 @@
     monospace;
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
     --tracking-normal: 0em;
@@ -197,6 +199,9 @@
   .flex {
     display: flex;
   }
+  .inline-block {
+    display: inline-block;
+  }
   .h-screen {
     height: 100vh;
   }
@@ -206,8 +211,17 @@
   .justify-center {
     justify-content: center;
   }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .bg-\[\#FF5A5F\] {
+    background-color: #FF5A5F;
+  }
   .bg-gray-50 {
     background-color: var(--color-gray-50);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
   }
   .font-serif {
     font-family: var(--font-serif);
@@ -226,6 +240,9 @@
   }
   .text-black {
     color: var(--color-black);
+  }
+  .text-white {
+    color: var(--color-white);
   }
 }
 @property --tw-leading {
