@@ -22,5 +22,4 @@ def post_item(request):
             return redirect('feed')
     else:
         form = ListingForm()
-    context = {'form':form}
-    return render(request, 'listings/post_item.html', context)
+
