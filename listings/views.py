@@ -6,11 +6,13 @@ from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
-    return render(request, 'listings/feed.html')
+    listings = Listing.objects.all()
+    context = {"listings":listings}
+    return render(request, 'listings/feed.html', context)
 
 def item_details(request, slug):
-    item = get_object_or_404(Listing, slug=slug)
-    context = {"item":item}
+    listing = get_object_or_404(Listing, slug=slug)
+    context = {"listing":listing}
     return render(request, 'listings/item_details.html', context)
 
 # @login_required(login_url=reverse_lazy('auth:login'))

@@ -40,6 +40,6 @@ class ListingForm(forms.ModelForm):
                 "class": "w-full p-2 rounded-md border border-gray-300 focus:ring-2 focus:ring-blue-500 mt-4"
             }),
             "image": forms.FileInput(attrs={
-                "class": "w-[220px] border p-2 rounded-md bg-white cursor-pointer mt-4"
+                "class": "flex flex-wrap border p-2 rounded-md bg-white cursor-pointer mt-4"
             }),
         }

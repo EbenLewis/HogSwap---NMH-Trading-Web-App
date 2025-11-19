@@ -9,7 +9,7 @@
         {% if request.resolver_match.url_name == 'about' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">ABOUT</a>
     </nav>
     <div class="flex gap-2 items-center">
-        <a href="{% url 'post-item' %}" class="inline-block py-1.5 px-2 bg-[#FF5A5F] text-white text-xl rounded-xl"><i class="fa-solid fa-plus"></i></a>
+        <a href="{% url 'post-listing' %}" class="inline-block py-1.5 px-2 bg-[#FF5A5F] text-white text-xl rounded-xl"><i class="fa-solid fa-plus"></i></a>
         <a href="" class="text-3xl"><i class="fa-solid fa-circle-user"></i></a>
     </div>
 </header>
