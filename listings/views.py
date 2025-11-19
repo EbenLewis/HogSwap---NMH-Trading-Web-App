@@ -12,8 +12,8 @@ def feed(request):
 
 
 def item_details(request, slug):
-    item = get_object_or_404(Listing, slug=slug)
-    context = {"item":item}
+    listing = get_object_or_404(Listing, slug=slug)
+    context = {"listing":listing}
     return render(request, 'listings/item_details.html', context)
 
 # @login_required(login_url=reverse_lazy('auth:login'))
@@ -26,5 +26,8 @@ def post_item(request):
             return redirect('feed')
     else:
         form = ListingForm()
+    context = {'form':form}
+    return render(request, 'listings/post_item.html', context)
 
-
+def about(request):
+    return render(request, "listings/about.html")

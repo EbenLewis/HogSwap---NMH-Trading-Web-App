@@ -2,12 +2,12 @@
 
 {% block content %}
 
-<div>
-    <h1>Post an item for trade</h1>
-    <form action="" method="POST" enctype="multipart/form-data">
+<div class="max-w-[450px] sm:max-w-[600px] lg:max-w-[1000px] mx-auto mt-6">
+    <h1 class="font-bold text-3xl">Post an item for trade</h1>
+    <form action="" method="POST" enctype="multipart/form-data" class="mt-4">
         {% csrf_token %}
         {{ form.as_p }}
-        <input type="submit" value="Post">
+        <input type="submit" value="POST" class="bg-[#FF5A5F] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">
     </form>
 </div>
 

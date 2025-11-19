@@ -1,21 +1,25 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class = "bg-white p-3 text-center font-bold">
+<div class = "max-w-[1000px] mx-auto bg-white p-3 text-center font-bold">
     <h1 class = "text-2xl">Browse Items</h1>
-    <div class = "grid cols-3 justify-center gap-4 mt-4">
+    <div class = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
         {% for listing in listings %}
-            <div class = "border p-2">
-                <a href="/listings/{{ listing.id }}">
+            <div class = "border border-[#E5E5E5] p-2 rounded-md">
+                <a href="{% url 'listing-details' listing.slug %}">
+                    {% if listing.image %}
+                        <img src="{{ listing.image.url }}" alt="{{ listing.title }}" class="mx-auto my-2 w-48 h-48 object-cover">
+                    {% else %}
+                        <div class="h-48 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 text-sm">
+                            No image
+                        </div>
+                    {% endif %}
                     <h2 class = "font-bold text-lg">{{ listing.title }}</h2>
-                    <img src="{{ listing.image.url }}" alt="{{ listing.title }}" class="mx-auto my-2 w-48 h-48 object-cover">
-                    <p class = "text-black font-bold">${{ listing.price }}</p>
                 </a>
             </div>
         {% empty %}
             <p>No listings available.</p>
         {% endfor %}
     </div>
-
 </div>
 {% endblock content %}
