@@ -6,7 +6,10 @@ from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
-    return render(request, 'listings/feed.html')
+    listings = dict(Listing.objects.all().values())
+    print(listings)
+    return render(request, 'listings/feed.html', listings)
+
 
 def item_details(request, slug):
     item = get_object_or_404(Listing, slug=slug)
@@ -23,3 +26,5 @@ def post_item(request):
             return redirect('feed')
     else:
         form = ListingForm()
+
+
