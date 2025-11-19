@@ -6,9 +6,10 @@ from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
-    listings = Listing.objects.all()
-    context = {"listings":listings}
-    return render(request, 'listings/feed.html', context)
+    listings = dict(Listing.objects.all().values())
+    print(listings)
+    return render(request, 'listings/feed.html', listings)
+
 
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
