@@ -15,7 +15,7 @@ class Listing(models.Model):
         (CATEGORY_ELECTRONICS, "Electronics"),
         (CATEGORY_OTHER, "Other")
     ]
-
+    
     CONDITION_BRAND_NEW = "BRAND NEW"
     CONDITION_LIKE_NEW = "LIKE NEW"
     CONDITION_GOOD = "GOOD"

@@ -10,7 +10,7 @@
     <h1 class = "text-2xl mt-8">Browse Items</h1>
 
     <div class = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
-        {% for listing in listings %}
+        {% for item in listings %}
             <div class = "border border-[#E5E5E5] p-2 rounded-md">
                 <a href="{% url 'listing-details' listing.slug %}">
                     {% if listing.image %}
@@ -20,7 +20,7 @@
                             No image
                         </div>
                     {% endif %}
-                    <h2 class = "font-bold text-lg">{{ listing.title }}</h2>
+                    <h2 class = "font-bold text-lg">{{ item.title }}</h2>
                 </a>
             </div>
         {% empty %}

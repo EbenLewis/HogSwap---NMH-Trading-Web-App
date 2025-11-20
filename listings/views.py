@@ -13,6 +13,7 @@ def feed(request):
     context = {'listings':listings}
     return render(request, 'listings/feed.html', context)
 
+    return render(request, 'listings/feed.html', {'listings': listings})
 
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
