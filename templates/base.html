@@ -5,20 +5,22 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     {% tailwind_css %}
-    <title>Document</title>
+    <title>HogSwap</title>
+    <style>
+        body {
+            font-family: "Montserrat", sans-serif;
+        }
+    </style>
 </head>
-{% block content %}
-<body class="bg-gray-200">
-    <!-- NAVBAR -->
-    <nav class="flex justify-between items-center p-4 bg-gray-400 text-white font-bold">
-        <a href="/feed">Browse Items</a> |
-        <a href="{% url 'catalog' %}">Catalog</a> |
-        <a href="/"></a>
-    </nav>
-    <hr class=""> <!-- LINE -->
-
-    <!-- This is where child templates will insert content -->
-{% endblock %}
+<body>
+    {% include 'navbar.html' %}
+    {% block content %}{% endblock content %}
 </body>
 </html>
