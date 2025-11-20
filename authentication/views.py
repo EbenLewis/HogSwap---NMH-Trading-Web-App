@@ -24,6 +24,11 @@ def login_view(request):
 
     if request.method == 'POST':
         email = request.POST.get('email').lower()
+        
+        if not email.endswith("@nmhschool.org"):
+            messages.error(request, "Please use your NMH school email address.")
+            return render(request, 'authentication/login_register.html')
+
         password = request.POST.get("password")
 
         try:
