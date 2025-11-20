@@ -1,0 +1,20 @@
+SOME BASIC SYNTAX TO REFERENCE: 
+
+Basic Django View:
+def index(request):
+    return HttpResponse("Hello, world. You're at the polls index.")
+
+Map to a URL:
+urlpatterns = [
+    path("", views.index, name="index"),
+]
+
+Configure the root URLconf
+urlpatterns = [
+    path("polls/", include("polls.urls")),
+    path("admin/", admin.site.urls),
+]
+The path() function expects at least two arguments: route and view. 
+The include() function allows referencing other URLconfs. 
+Whenever Django encounters include(), it chops off whatever part of the URL matched up to that point and sends the remaining string to the included URLconf for further processing.
+
