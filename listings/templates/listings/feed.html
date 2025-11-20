@@ -2,7 +2,13 @@
 
 {% block content %}
 <div class = "max-w-[1000px] mx-auto bg-white p-3 text-center font-bold">
-    <h1 class = "text-2xl">Browse Items</h1>
+    <form action="{% url 'feed' %}" method="GET" class="max-w-sm mx-auto mt-4">
+        <input type="text" placeholder="Search items" name="q"
+        class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+    </form>
+
+    <h1 class = "text-2xl mt-8">Browse Items</h1>
+
     <div class = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
         {% for listing in listings %}
             <div class = "border border-[#E5E5E5] p-2 rounded-md">
