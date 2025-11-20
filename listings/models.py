@@ -36,7 +36,7 @@ class Listing(models.Model):
     condition = models.CharField(max_length=20, choices=CONDITION_CHOICES, default=CONDITION_BRAND_NEW)
     desired_items = models.TextField()
     # owner = models.ForeginKey(User, on_delete=models.CASCADE)
-    # image
+    image = models.ImageField(upload_to='listing_images/', null=True, blank=True)
     posted = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
     slug = models.SlugField(max_length=255, unique=True, blank=True)
