@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('listings.urls')),
     # path('user/', include('user_profile.urls')),
+    path('auth/', include('authentication.urls')),
 ]
 
 if settings.DEBUG:
