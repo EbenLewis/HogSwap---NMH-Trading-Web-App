@@ -1,5 +1,11 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.core.exceptions import ValidationError
+
+def validate_nmh_email(value):
+    if not value.endswith("@nmhschool.org"):
+        raise ValidationError("Please use your NMH school email address.")
+
 
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
@@ -25,7 +31,7 @@ class CustomUserManager(BaseUserManager):
 
 class CustomUser(AbstractUser):
     username = None
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, validators=[validate_nmh_email])
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
