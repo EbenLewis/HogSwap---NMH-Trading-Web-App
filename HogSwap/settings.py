@@ -24,7 +24,10 @@ SECRET_KEY = 'django-insecure-upk)n)ir3zt)8gjzj%)9)7jw+5ft_dph%t(*6ncy*11hau--a3
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
+INSTALLED_APPS = [
+    # ... other apps ...
+    "django_browser_reload",
+]
 ALLOWED_HOSTS = []
 
 
@@ -139,3 +142,4 @@ if DEBUG:
     MIDDLEWARE += [
         "django_browser_reload.middleware.BrowserReloadMiddleware",
     ]
+AUTH_USER_MODEL = 'authentication.CustomUser'
