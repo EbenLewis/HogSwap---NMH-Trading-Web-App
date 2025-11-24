@@ -17,3 +17,7 @@ def user_page(request):
         'profile': profile,
         'form': form,
     })
+
+
+def profile_home(request):
+    return render(request, "user_profile/home.html")
