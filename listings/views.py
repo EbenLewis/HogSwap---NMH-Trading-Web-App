@@ -26,6 +26,7 @@ def post_item(request):
         form = ListingForm(request.POST, request.FILES)
         if form.is_valid():
             listing = form.save(commit=False)
+            listing.owner = request.user
             listing.save()
             return redirect('feed')
     else:

@@ -7,10 +7,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('listings.urls')),
     # path('user/', include('user_profile.urls')),
+    path('auth/', include('authentication.urls')),
 ]
 
 if settings.DEBUG:
-    # Include django_browser_reload URLs only in DEBUG mode
     urlpatterns += [
         path("__reload__/", include("django_browser_reload.urls")),
     ]
