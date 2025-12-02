@@ -1,4 +1,6 @@
 from django.db import models
+from django.utils.text import slugify
+from django.conf import settings
 
 class Listing(models.Model):
     CATEGORY_CLOTHING = "CLOTHING"
@@ -14,7 +16,7 @@ class Listing(models.Model):
         (CATEGORY_ELECTRONICS, "Electronics"),
         (CATEGORY_OTHER, "Other")
     ]
-
+    
     CONDITION_BRAND_NEW = "BRAND NEW"
     CONDITION_LIKE_NEW = "LIKE NEW"
     CONDITION_GOOD = "GOOD"
@@ -31,13 +33,19 @@ class Listing(models.Model):
 
     title = models.CharField(max_length=255)
     description = models.TextField()
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default=CATEGORY_OTHER)
     condition = models.CharField(max_length=20, choices=CONDITION_CHOICES, default=CONDITION_BRAND_NEW)
     desired_items = models.TextField()
-    # owner = models.ForeginKey(User, on_delete=models.CASCADE)
-    # image
+    image = models.ImageField(upload_to='listing_images/', null=True, blank=True)
     posted = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+    slug = models.SlugField(max_length=255, unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
 
     class Meta:
         ordering = ['-posted', '-updated']

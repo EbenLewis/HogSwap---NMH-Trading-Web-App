@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-12 gap-6">
+  <aside class="col-span-12 md:col-span-3">
+    <form method="get" class="space-y-4">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search items..."
+             class="w-full rounded-lg border px-3 py-2" />
+
+      {% if categories %}
+      <div>
+        <label class="font-semibold block mb-2">Category</label>
+        <div class="space-y-1 max-h-56 overflow-auto p-2 border rounded-lg">
+          {% for c in categories %}
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="category" value="{{ c.id }}"
+                   {% if c.id in selected_categories %}checked{% endif %}>
+            <span>{{ c.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if page_obj.paginator.object_list.model.CONDITION_CHOICES %}
+      <div>
+        <label class="font-semibold block mb-2">Condition</label>
+        <div class="space-y-1">
+          {% for key, label in page_obj.paginator.object_list.model.CONDITION_CHOICES %}
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="condition" value="{{ key }}"
+                   {% if key in selected_conditions %}checked{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-sm">From</label>
+          <input type="date" name="date_from" value="{{ date_from }}" class="w-full border rounded-lg px-2 py-1">
+        </div>
+        <div>
+          <label class="text-sm">To</label>
+          <input type="date" name="date_to" value="{{ date_to }}" class="w-full border rounded-lg px-2 py-1">
+        </div>
+      </div>
+
+      <label class="flex items-center gap-2">
+        <input type="checkbox" name="has_image" {% if has_image %}checked{% endif %}>
+        <span>Has image</span>
+      </label>
+
+      <div>
+        <label class="font-semibold block mb-2">Sort</label>
+        <select name="sort" class="w-full border rounded-lg px-2 py-1">
+          <option value="recent" {% if sort == "recent" %}selected{% endif %}>Newest</option>
+          <option value="oldest" {% if sort == "oldest" %}selected{% endif %}>Oldest</option>
+          <option value="alpha"  {% if sort == "alpha"  %}selected{% endif %}>A–Z</option>
+        </select>
+      </div>
+
+      <button class="w-full rounded-xl bg-blue-600 text-white py-2">Apply filters</button>
+      {% if request.GET.urlencode %}
+        <a href="{% url 'catalog' %}" class="block text-center text-sm text-gray-600 hover:underline">Clear all</a>
+      {% endif %}
+    </form>
+  </aside>
+
+  <!-- Results -->
+  <section class="col-span-12 md:col-span-9">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {% for item in page_obj.object_list %}
+      <article class="rounded-2xl border overflow-hidden shadow-sm">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" class="w-full h-40 object-cover" alt="{{ item.title }}">
+        {% else %}
+          <div class="w-full h-40 bg-gray-100 grid place-items-center">No image</div>
+        {% endif %}
+        <div class="p-3">
+          <h3 class="font-semibold truncate">{{ item.title }}</h3>
+          <p class="text-sm text-gray-600">{{ item.category }} • {{ item.get_condition_display }}</p>
+          <p class="text-xs text-gray-500">{{ item.owner.username }} • {{ item.posted|date:"M j, Y H:i" }}</p>
+          <a href="{% url 'item-details' item.slug %}" class="inline-block mt-2 text-blue-600 hover:underline">View</a>
+        </div>
+      </article>
+      {% empty %}
+        <p>No items match your filters.</p>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="mt-6 flex items-center gap-2">
+      {% if page_obj.has_previous %}
+        <a class="px-3 py-1 border rounded-lg"
+           href="?page={{ page_obj.previous_page_number }}&{{ query_without_page }}">Prev</a>
+      {% endif %}
+      <span class="px-3 py-1 text-sm">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="px-3 py-1 border rounded-lg"
+           href="?page={{ page_obj.next_page_number }}&{{ query_without_page }}">Next</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

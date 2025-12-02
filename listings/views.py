@@ -1,20 +1,38 @@
-from django.shortcuts import render, redirect
+from django.db.models import Q
+from django.shortcuts import render, get_object_or_404, redirect
+
+from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
-    return render(request, 'listings/feed.html')
+    q = request.GET.get("q") if request.GET.get("q") != None else ""
+    listings = Listing.objects.filter(
+        Q(title__icontains=q) |
+        Q(description__icontains=q)
+    ).distinct()
+    context = {'listings':listings}
+    return render(request, 'listings/feed.html', context)
 
-def item_details(request):
-    context = {}
+    return render(request, 'listings/feed.html', {'listings': listings})
+
+def item_details(request, slug):
+    listing = get_object_or_404(Listing, slug=slug)
+    context = {'listing':listing}
     return render(request, 'listings/item_details.html', context)
 
+# @login_required(login_url=reverse_lazy('auth:login'))
 def post_item(request):
     if request.method == 'POST':
-        form = ListingForm(request.POST)
+        form = ListingForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            listing = form.save(commit=False)
+            listing.owner = request.user
+            listing.save()
             return redirect('feed')
     else:
         form = ListingForm()
     context = {'form':form}
     return render(request, 'listings/post_item.html', context)
+
+def about(request):
+    return render(request, 'listings/about.html')
