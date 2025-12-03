@@ -1,0 +1,5 @@
+tailwind
+django
+django_browser_reload
+pillow
+django-tailwind
