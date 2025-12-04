@@ -14,7 +14,7 @@ def makeoffer(request):
     else:
         form = tradeform()
     context = {'form':form}
-    return render(request, 'trades/templates/tradeoffer.html', context)
+    return render(request, 'tradeoffer.html', context)
 
 
 def item_details(request, slug):
