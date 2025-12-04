@@ -4,8 +4,8 @@ from .forms import tradeform
 
 # View for making an offer on an item
 def makeoffer(request):
-    form = tradeform(request.POST, request.FILES)
     if request.method == 'POST':
+        form = tradeform(request.POST)
         if form.is_valid():
             tradeoffer = form.save(commit=False)
             tradeoffer.USER_OFFERING = request.user.username
@@ -15,8 +15,3 @@ def makeoffer(request):
         form = tradeform()
     context = {'form':form}
     return render(request, 'tradeoffer.html', context)
-
-
-def item_details(request, slug):
-    Trade = get_object_or_404(trade, slug=slug)
-    context = {'Trade offer':Trade}

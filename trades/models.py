@@ -14,7 +14,12 @@ class trade(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(f"{self.USER_OFFERING}-{self.USER_OFFER_ITEM}")
+            base_slug = slugify(f"{self.USER_OFFERING}")
+            slug = base_slug
+            while trade.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{offernumber}"
+                offernumber += 1
+        self.slug = slug
         super().save(*args, **kwargs)
 
     def __str__(self):
