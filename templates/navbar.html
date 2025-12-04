@@ -1,27 +1,32 @@
 <header class="relative flex justify-between items-center p-6">
     <a href="{% url 'feed' %}" class="font-bold text-2xl">HogSwap</a>
+    
     <nav class="absolute left-1/2 -translate-x-1/2 flex gap-5 items-center text-md">
-        <a href="" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
-        {% if request.resolver_match.url_name == '' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">HOME</a>
         <a href="{% url 'feed' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
-        {% if request.resolver_match.url_name == 'feed' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">CATALOG</a>
+            {% if request.resolver_match.url_name == 'feed' %}border-[#FF5A5F{% else %}border-transparent{% endif %}">HOME</a>
+        <a href="{% url 'feed' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
+            {% if request.resolver_match.url_name == 'feed' %}border-[#FF5A5F{% else %}border-transparent{% endif %}">CATALOG</a>
         <a href="{% url 'about' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
-        {% if request.resolver_match.url_name == 'about' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">ABOUT</a>
+            {% if request.resolver_match.url_name == 'about' %}border-[#FF5A5F{% else %}border-transparent{% endif %}">ABOUT</a>
     </nav>
-    <div class="flex gap-2 items-center">
-        {% if user.is_authenticated %}
-            <a href="{% url 'post-listing' %}" class="inline-block py-1.5 px-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white text-xl rounded-xl"><i class="fa-solid fa-plus"></i></a>
-            <div class="group relative py-2">
-                <a href="" class="text-3xl"><i class="fa-solid fa-circle-user"></i></a>
 
-                <div class="absolute right-0 invisible group-hover:visible bg-white border border-gray-300 mt-1 rounded-sm w-40">
-                    <a href="" class="block px-4 py-2 cursor-pointer hover:bg-gray-100">Profile</a>
-                    <a href="{% url 'logout' %}" class="block px-4 py-2 cursor-pointer hover:bg-gray-100 text-red-500">Logout</a>
+    <div class="flex gap-2 items-center relative">
+        {% if user.is_authenticated %}
+            <div class="group relative">
+                <a href="{% url 'user_page' %}" class="text-3xl cursor-pointer">
+                    <i class="fa-solid fa-circle-user"></i>
+                </a>
+
+                <div class="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded-sm shadow-lg invisible group-hover:visible z-50">
+                    <a href="{% url 'user_page' %}" class="block px-4 py-2 hover:bg-gray-100">Profile</a>
+                    <a href="{% url 'logout' %}" class="block px-4 py-2 hover:bg-gray-100 text-red-500">Logout</a>
                 </div>
             </div>
+            <a href="{% url 'post-listing' %}" class="inline-block py-1.5 px-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white text-xl rounded-xl ml-2">
+                <i class="fa-solid fa-plus"></i>
+            </a>
         {% else %}
             <a href="{% url 'login' %}" class="px-6 py-3 border-2 border-[#FF5A5F] rounded-4xl hover:bg-[#FF5A5F] text-[#FF5A5F] hover:text-[#FAFAFA] font-medium">LOGIN</a>
         {% endif %}
-        
     </div>
 </header>
