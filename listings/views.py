@@ -13,11 +13,11 @@ def feed(request):
     context = {'listings':listings}
     return render(request, 'listings/feed.html', context)
 
-    return render(request, 'listings/feed.html', {'listings': listings})
 
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
     context = {'listing':listing}
+    
     return render(request, 'listings/item_details.html', context)
 
 # @login_required(login_url=reverse_lazy('auth:login'))
