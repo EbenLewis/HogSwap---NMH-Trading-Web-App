@@ -1,5 +1,5 @@
-venv/
-env/
-.venv/
-.env/
 db.sqlite3
+trades/migrations/
+venv-env/
+listings/migrations/
+authentication/migrations/

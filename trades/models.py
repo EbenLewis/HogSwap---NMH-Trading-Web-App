@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from .models import Listing
 
 class trade(models.Model):
     USER_OFFERING  = models.CharField(max_length=120)
@@ -24,6 +25,3 @@ class trade(models.Model):
 
     def __str__(self):
         return f"{self.USER_OFFERING} offering {self.USER_OFFER_ITEM}"
-    
-
-
