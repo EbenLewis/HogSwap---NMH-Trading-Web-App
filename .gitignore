@@ -1,5 +1,6 @@
 db.sqlite3
-trades/migrations/
-venv-env/
-listings/migrations/
-authentication/migrations/
+/trades/migrations/
+/venv-env/
+/listings/migrations/
+/authentication/migrations/
+.gitignore
