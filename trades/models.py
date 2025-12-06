@@ -1,7 +1,10 @@
 from django.db import models
 from django.utils.text import slugify
+from listings.models import Listing
 
+#model for the trade offer
 class trade(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
     USER_OFFERING  = models.CharField(max_length=120)
     USER_RECIEVING = models.CharField(max_length=120, blank=True, null= True)
     USER_OFFER_MESSAGE = models.CharField(max_length=1000)
@@ -11,7 +14,7 @@ class trade(models.Model):
     TIME_OFFERED = models.DateTimeField(auto_now_add=True)
 
     slug = models.SlugField(unique=True, blank=True)
-
+    #save function
     def save(self, *args, **kwargs):
         if not self.slug:
             base_slug = slugify(f"{self.USER_OFFERING}")
@@ -24,6 +27,3 @@ class trade(models.Model):
 
     def __str__(self):
         return f"{self.USER_OFFERING} offering {self.USER_OFFER_ITEM}"
-    
-
-

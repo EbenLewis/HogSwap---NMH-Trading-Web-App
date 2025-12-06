@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import trade
 from .forms import tradeform
 
-# View for making an offer on an item
+# View for making an offer on an item, uses forms.py
 def makeoffer(request):
     if request.method == 'POST':
         form = tradeform(request.POST)

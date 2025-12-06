@@ -1,6 +1,7 @@
 from django import forms
 from .models import trade
 
+#form for making and offer. Requires user enter item, a meeting time & location, and a message to the listing owner.
 class tradeform(forms.ModelForm):
     class Meta:
         model = trade
