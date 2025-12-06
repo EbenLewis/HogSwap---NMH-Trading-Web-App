@@ -6,11 +6,13 @@ from .forms import ListingForm
 
 def feed(request):
     q = request.GET.get("q") if request.GET.get("q") != None else ""
+
     listings = Listing.objects.filter(
         Q(title__icontains=q) |
-        Q(description__icontains=q)
+        Q(description__icontains=q) |
+        Q(category__icontains=q)
     ).distinct()
-    context = {'listings':listings}
+    context = {'listings':listings, 'categories':Listing.CATEGORY_CHOICES}
     return render(request, 'listings/feed.html', context)
 
 
