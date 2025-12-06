@@ -3,7 +3,7 @@ from .models import trade
 from .forms import tradeform
 
 # View for making an offer on an item, uses forms.py
-def makeoffer(request):
+def makeoffer(request, slug):
     if request.method == 'POST':
         form = tradeform(request.POST)
         if form.is_valid():
