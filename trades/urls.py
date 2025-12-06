@@ -1,6 +1,8 @@
 from django.urls import path
-import views
-url_patterns = [
-    path('makeoffer/<slug:slug>', views.makeoffer,  )
+from . import views
 
+app_name = "trades"
+
+urlpatterns = [
+    path('makeoffer/<slug:slug>', views.makeoffer, name = "tradeoffer")
 ]
