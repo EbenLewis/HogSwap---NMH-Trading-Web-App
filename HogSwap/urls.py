@@ -8,6 +8,7 @@ urlpatterns = [
     path('', include('listings.urls')),
     # path('user/', include('user_profile.urls')),
     path('auth/', include('authentication.urls')),
+    path('about/', views.about_view, name='about'),
 ]
 
 if settings.DEBUG:
