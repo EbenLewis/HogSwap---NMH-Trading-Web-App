@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-[1100px] mx-auto bg-white p-3 font-bold">
+    <h1 class="text-2xl mt-8">Sent offers</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
+        {% for offer in sent_offers %}
+            <div class="flex flex-col border border-[#E5E5E5] rounded-md">
+                {{ offer.listing }}
+                {{ offer.sender }}
+                {{ offer.location }}
+                {{ offer.offered_item }}
+                {{ offer.meet_time }}
+            </div>
+        {% endfor %}
+    </div>
+    <h1 class="text-2xl mt-8">Received offers</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7">
+        {% for offer in received_offers %}
+            <div class="flex flex-col border border-[#E5E5E5] rounded-md">
+                {{ offer.listing }}
+                {{ offer.sender }}
+                {{ offer.location }}
+                {{ offer.offered_item }}
+                {{ offer.meet_time }}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}

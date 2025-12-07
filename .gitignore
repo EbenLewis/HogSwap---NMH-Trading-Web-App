@@ -3,3 +3,4 @@ db.sqlite3
 /venv-env/
 /listings/migrations/
 /authentication/migrations/
+venv/

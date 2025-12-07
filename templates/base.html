@@ -21,6 +21,26 @@
 </head>
 <body>
     {% include 'navbar.html' %}
+    {% if messages %}
+        <div id="message-container" class="">
+            {% for message in messages %}
+                <div class="message px-6 py-4 rounded-md shadow-lg {% if message.tags == 'success' %}bg-green-500{% elif message.tags == 'error' %}bg-red-500{% else %}bg-blue-500{% endif %} text-white">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
     {% block content %}{% endblock content %}
+
+    <script>
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(msg => {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 3000);
+    </script>
 </body>
 </html>
