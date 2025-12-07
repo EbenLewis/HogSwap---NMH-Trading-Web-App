@@ -35,6 +35,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
+            messages.success(request, "Logged in succesfully.")
             return redirect('feed')
         else:
             messages.error(request, "Incorrect username or password")
