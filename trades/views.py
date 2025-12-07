@@ -6,6 +6,7 @@ from listings.models import Listing
 from .forms import OfferForm
 
 # View for making an offer on an item, uses forms.py
+
 @login_required
 def make_offer(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
@@ -19,11 +20,13 @@ def make_offer(request, slug):
             tradeoffer.receiver = listing.owner
             tradeoffer.save()
             messages.success(request, "Your offer has been sent!")
-        return redirect('feed')
+            return redirect('listing-details', slug=slug)
     else:
         form = OfferForm()
+
     context = {'form':form}
-    return render(request, 'tradeoffer.html', context)
+
+    return render(request, 'trades/tradeoffer.html', context)
 
 @login_required
 def my_offers(request):

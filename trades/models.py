@@ -26,13 +26,14 @@ class Offer(models.Model):
     #save function
     def save(self, *args, **kwargs):
         if not self.slug:
-            base_slug = slugify(f"{self.USER_OFFERING}")
+            base_slug = slugify(f"{self.sender.email}-{self.offered_item}")
             slug = base_slug
+            offernumber = 1
             while Offer.objects.filter(slug=slug).exists():
                 slug = f"{base_slug}-{offernumber}"
                 offernumber += 1
-        self.slug = slug
+            self.slug = slug
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.USER_OFFERING} offering {self.USER_OFFER_ITEM}"
+        return f"{self.sender} offering {self.offered_item}"
