@@ -1,31 +1,47 @@
 {% extends "base.html" %}
-
 {% block content %}
 
-{% if page == 'login' %}
-    <form action="" method="POST">
-        {% csrf_token %}
-        <label for="email">Enter email</label>
-        <input type="email" name="email" placeholder="Enter email">
+{% if messages %}
+    <ul class="text-red-600 mb-4">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
 
-        <label for="password">Enter password</label>
-        <input type="password" name="password" placeholder="Enter password">
+
+{% if page == 'login' %}
+    <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="Enter NMH email">
+
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="Enter password">
 
         <input type="submit" value="Login">
 
-        <p>Don't have an account? <a href="{% url 'register' %}">Create account</a></p>
+        <p>Don't have an account? 
+            <a href="{% url 'register' %}">Create account</a>
+        </p>
     </form>
+
 {% else %}
-    <form action="" method="POST" class="space-y-4">
+    <form action="{% url 'register' %}" method="POST" class="space-y-4">
         {% csrf_token %}
-        {{ form.as_p }}
         
+        {{ form.as_p }}
+
         <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md">
             Sign up
         </button>
 
-        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+        <p>Already have an account? 
+            <a href="{% url 'login' %}">Login</a>
+        </p>
     </form>
+
 {% endif %}
 
 {% endblock content %}
