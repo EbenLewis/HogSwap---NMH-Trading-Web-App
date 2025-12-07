@@ -20,7 +20,10 @@
     </style>
 </head>
 <body>
-    {% include 'navbar.html' %}
+    {% if request.resolver_match.url_name not in 'login,register' %}
+        {% include 'navbar.html' %}
+    {% endif %}
+
     {% if messages %}
         <div id="message-container" class="">
             {% for message in messages %}
@@ -41,6 +44,23 @@
                 setTimeout(() => msg.remove(), 500);
             });
         }, 3000);
+
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        burgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Toggle icon between bars and X
+            const icon = burgerBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
     </script>
 </body>
 </html>
