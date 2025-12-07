@@ -5,12 +5,20 @@ from .models import Offer
 class OfferForm(forms.ModelForm):
     class Meta:
         model = Offer
+
         fields = [
             'offered_item',
             'message',
             'location',
-            "meet_time",
+            'meet_time',
         ]
+
+        labels = {
+            'offered_item': '',
+            'message': '',
+            'location': '',
+            'meet_time': '',
+        }
 
         widgets = {
             "offered_item": forms.TextInput(attrs={
