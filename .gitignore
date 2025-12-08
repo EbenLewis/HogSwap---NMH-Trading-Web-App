@@ -3,4 +3,10 @@ db.sqlite3
 /venv-env/
 /listings/migrations/
 /authentication/migrations/
+/user_profile/migrations/
+venv/__pycache__/
+*.pyc
+*.pyo
+media/
+listing_images/
 venv/
