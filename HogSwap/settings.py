@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'authentication',
     'listings',
     'trades',
+    'user_profile',
 ]
 
 MIDDLEWARE = [
@@ -133,6 +134,8 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 TAILWIND_APP_NAME = 'theme'
+
+LOGIN_URL = 'login'
 
 if DEBUG:
     # Add django_browser_reload only in DEBUG mode

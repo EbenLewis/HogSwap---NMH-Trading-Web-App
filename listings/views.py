@@ -1,26 +1,29 @@
 from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 
 from .models import Listing
 from .forms import ListingForm
 
 def feed(request):
     q = request.GET.get("q") if request.GET.get("q") != None else ""
+
     listings = Listing.objects.filter(
         Q(title__icontains=q) |
-        Q(description__icontains=q)
+        Q(description__icontains=q) |
+        Q(category__icontains=q)
     ).distinct()
-    context = {'listings':listings}
+    context = {'listings':listings, 'categories':Listing.CATEGORY_CHOICES}
     return render(request, 'listings/feed.html', context)
 
-    return render(request, 'listings/feed.html', {'listings': listings})
 
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
     context = {'listing':listing}
+    
     return render(request, 'listings/item_details.html', context)
 
-# @login_required(login_url=reverse_lazy('auth:login'))
+@login_required
 def post_item(request):
     if request.method == 'POST':
         form = ListingForm(request.POST, request.FILES)
