@@ -1,6 +1,6 @@
 from django.urls import path
-from .import views
+from .views import user_page
 
 urlpatterns = [
-    path('profile/', views.user_page, name='profile'),
+    path('profile/', user_page, name='user_page'),
 ]
