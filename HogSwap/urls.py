@@ -9,8 +9,8 @@ urlpatterns = [
     path('trades/', include('trades.urls')),
     # path('user/', include('user_profile.urls')),
     path('auth/', include('authentication.urls')),
-    path('', include('user_profile.urls')),
-]
+    path('profile/', include('user_profile.urls')),
+
 
 if settings.DEBUG:
     urlpatterns += [
