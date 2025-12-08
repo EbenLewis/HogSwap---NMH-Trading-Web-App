@@ -20,7 +20,8 @@
     </style>
 </head>
 <body>
-    {% if request.resolver_match.url_name not in 'login,register' %}
+    {% comment %} avoid template syntax using tuple literal; compare explicitly {% endcomment %}
+    {% if request.resolver_match and request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
         {% include 'navbar.html' %}
     {% endif %}
 
@@ -36,31 +37,42 @@
     {% block content %}{% endblock content %}
 
     <script>
-        setTimeout(() => {
+        // fade out messages
+        (function () {
             const messages = document.querySelectorAll('.message');
-            messages.forEach(msg => {
-                msg.style.transition = 'opacity 0.5s';
-                msg.style.opacity = '0';
-                setTimeout(() => msg.remove(), 500);
-            });
-        }, 3000);
+            if (messages.length === 0) return;
+            setTimeout(() => {
+                messages.forEach(msg => {
+                    msg.style.transition = 'opacity 0.5s';
+                    msg.style.opacity = '0';
+                    setTimeout(() => {
+                        if (msg && msg.parentNode) msg.parentNode.removeChild(msg);
+                    }, 500);
+                });
+            }, 3000);
+        })();
 
-        const burgerBtn = document.getElementById('burger-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        burgerBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            
-            // Toggle icon between bars and X
-            const icon = burgerBtn.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            } else {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            }
-        });
+        // mobile menu toggle - guard DOM elements
+        (function () {
+            const burgerBtn = document.getElementById('burger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!burgerBtn || !mobileMenu) return;
+
+            burgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+
+                const icon = burgerBtn.querySelector('i');
+                if (!icon) return;
+
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            });
+        })();
     </script>
 </body>
 </html>
