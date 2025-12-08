@@ -28,9 +28,8 @@ def signup_view(request):
             user.username = email  # use email as username
             user.set_password(password)
             user.save()
-
-            messages.success(request, "Account created! Please log in.")
-            return redirect('login')
+            login(request, user)
+            return redirect('feed')
 
         else:
             messages.error(request, "Invalid signup information.")
