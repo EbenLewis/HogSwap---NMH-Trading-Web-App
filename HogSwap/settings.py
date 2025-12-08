@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'listings',
     'trades',
     'user_profile',
+
 ]
 
 MIDDLEWARE = [
