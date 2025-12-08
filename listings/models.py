@@ -4,17 +4,23 @@ from django.conf import settings
 
 class Listing(models.Model):
     CATEGORY_CLOTHING = "CLOTHING"
-    CATEGORY_SNACKS = "SNACKS"
+    CATEGORY_SNACKS = "FOOD"
     CATEGORY_DORM_ITEMS = "DORM ITEMS"
     CATEGORY_ELECTRONICS = "ELECTRONICS"
+    CATEGORY_BOOKS = "BOOKS"
+    CATEGORY_SPORTS_FITNESS = "SPORTS FITNESS"
+    CATEGORY_PERSONAL_CARE = "PERSONAL CARE"
     CATEGORY_OTHER = "OTHER"
 
     CATEGORY_CHOICES = [
         (CATEGORY_CLOTHING, "Clothing"),
-        (CATEGORY_SNACKS, "Snacks"),
-        (CATEGORY_DORM_ITEMS, "Dorm items"),
+        (CATEGORY_SNACKS, "Food"),
+        (CATEGORY_DORM_ITEMS, "Dorm Items"),
         (CATEGORY_ELECTRONICS, "Electronics"),
-        (CATEGORY_OTHER, "Other")
+        (CATEGORY_BOOKS, "Books & Textbooks"),
+        (CATEGORY_SPORTS_FITNESS, "Sports & Fitness"),
+        (CATEGORY_PERSONAL_CARE, "Personal Care"),
+        (CATEGORY_OTHER, "Other"),
     ]
     
     CONDITION_BRAND_NEW = "BRAND NEW"
