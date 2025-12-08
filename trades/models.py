@@ -1,3 +1,39 @@
 from django.db import models
+from django.utils.text import slugify
+from listings.models import Listing
+from authentication.models import CustomUser
 
-# Create your models here.
+#model for the trade offer
+class Offer(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='offers')
+    sender = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='sent_offers')
+    receiver = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='received_offers')
+    message = models.TextField(max_length=1000, blank=True, null=True)
+    location = models.CharField(max_length=200)
+    meet_time = models.CharField(max_length=50)
+    offered_item = models.CharField(max_length=300)
+    created = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, choices=[
+        ('pending', 'Pending'),
+        ('accepted', 'Accepted'),
+        ('rejected', 'Rejected'),
+    ], default='pending')
+    slug = models.SlugField(unique=True, blank=True)
+
+    class Meta:
+        ordering = ['-created']
+    
+    #save function
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(f"{self.sender.email}-{self.offered_item}")
+            slug = base_slug
+            offernumber = 1
+            while Offer.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{offernumber}"
+                offernumber += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.sender} offering {self.offered_item}"
