@@ -143,3 +143,6 @@ if DEBUG:
     MIDDLEWARE += [
         "django_browser_reload.middleware.BrowserReloadMiddleware",
     ]
+
+
+AUTH_USER_MODEL = "authentication.CustomUser"
