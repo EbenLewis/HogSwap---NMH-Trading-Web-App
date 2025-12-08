@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'authentication',
     'listings',
     'trades',
-    # 'user_profile'
+    'user_profile',
+
 ]
 
 MIDDLEWARE = [
