@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'listings',
     'trades',
     'user_profile',
+
 ]
 
 MIDDLEWARE = [
@@ -143,3 +144,6 @@ if DEBUG:
     MIDDLEWARE += [
         "django_browser_reload.middleware.BrowserReloadMiddleware",
     ]
+
+
+AUTH_USER_MODEL = "authentication.CustomUser"

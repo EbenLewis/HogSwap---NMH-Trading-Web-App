@@ -39,3 +39,13 @@ def post_item(request):
 
 def about(request):
     return render(request, 'listings/about.html')
+
+'''
+@login_required
+def update_item(request):
+    return render(request, 'listings/post_item.html')
+
+@login_required
+def delete_item(request):
+    return render(request, 'listings/post_item.html')
+'''
