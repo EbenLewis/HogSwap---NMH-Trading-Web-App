@@ -1,6 +1,10 @@
+# Database files
 db.sqlite3
+
+#Virtual environments
 /venv-env/
 venv/
+
 # Python byte-compiled files
 __pycache__/
 *.pyc
