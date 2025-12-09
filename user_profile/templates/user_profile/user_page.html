@@ -2,41 +2,105 @@
 {% load static %}
 
 {% block content %}
-<div class="p-6">
+<div class="p-6 max-w-xl mx-auto">
+
   <h1 class="text-2xl font-bold mb-4">Profile</h1>
 
-  <div style="margin-bottom:16px;">
-    <label for="id_profile_pic" style="display:inline-block; cursor:pointer;">
-      <div style="width:180px; height:180px; border-radius:50%; overflow:hidden; border:3px solid #ccc;">
+  <!-- PROFILE PICTURE -->
+  <div class="flex flex-col items-center mb-6">
+    <label for="id_profile_pic" style="cursor:pointer;">
+      <div style="
+        width:180px; height:180px; 
+        border-radius:50%;
+        overflow:hidden;
+        border:3px solid #ccc;
+        box-shadow:0 2px 6px rgba(0,0,0,0.12);
+      ">
         {% if profile.profile_pic %}
-          <img src="{{ profile.profile_pic.url }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+          <img id="profilePreview" src="{{ profile.profile_pic.url }}" style="width:100%; height:100%; object-fit:cover;">
         {% else %}
-          <img src="{% static 'images/default-avatar.png' %}" alt="Default avatar" style="width:100%;height:100%;object-fit:cover;">
+          <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" style="width:100%; height:100%; object-fit:cover;">
         {% endif %}
       </div>
     </label>
+
+    <button onclick="document.getElementById('id_profile_pic').click()"
+            style="
+              margin-top:12px;
+              padding:8px 16px;
+              background:#2563eb;
+              color:white;
+              border-radius:8px;
+              font-weight:600;
+              transition:0.2s;
+            ">
+      Change Picture
+    </button>
   </div>
 
+  <!-- USER INFO -->
   <p><strong>Username:</strong> {{ request.user.username }}</p>
   <p><strong>Email:</strong> {{ request.user.email }}</p>
 
-  <hr style="margin:16px 0;">
+  <hr style="margin:20px 0;">
 
-  <h2 style="margin-bottom:8px;">Edit profile</h2>
-  <form method="post" enctype="multipart/form-data">
+  <h2 class="text-xl font-semibold mb-3">Edit Profile</h2>
+
+  <form id="profileForm" method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    {{ form.bio.label_tag }}<br>
-    {{ form.bio }}<br><br>
 
-    {{ form.profile_pic }} 
-    <button type="submit" class="btn btn-primary">Save</button>
+    <!-- BIO -->
+    <div style="
+      padding:16px;
+      border-radius:12px;
+      background:#f3f4f6;
+      border:1px solid #ddd;
+      margin-bottom:20px;
+    ">
+      <label class="font-semibold">{{ form.bio.label }}</label><br>
+      {{ form.bio }}
+    </div>
+
+    <!-- HIDDEN PROFILE PICTURE INPUT -->
+    <div style="display:none;">
+      {{ form.profile_pic }}
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <button type="submit"
+            style="
+              width:100%;
+              padding:10px;
+              background:#2563eb;
+              color:white;
+              font-weight:600;
+              border-radius:10px;
+              transition:0.2s;
+            ">
+      Save
+    </button>
   </form>
 </div>
 
 <script>
-  (function(){
-    const f = document.getElementById("id_profile_pic");
-    if (f) f.style.display = "none";
-  })();
+  // Hide Django's clear checkbox
+  document.querySelectorAll("input[type='checkbox'][name$='-clear'], #id_profile_pic-clear_id")
+    .forEach(el => el.parentElement.style.display = "none");
+
+  const profileInput = document.getElementById('id_profile_pic');
+  const profileForm = document.getElementById('profileForm');
+  const profilePreview = document.getElementById('profilePreview');
+
+  // Auto-submit form when profile pic changes
+  profileInput.addEventListener('change', () => {
+      const file = profileInput.files[0];
+      if (file) {
+          // Instant preview
+          const reader = new FileReader();
+          reader.onload = e => profilePreview.src = e.target.result;
+          reader.readAsDataURL(file);
+      }
+      profileForm.submit();  // submits just the picture, stays on profile page
+  });
 </script>
 {% endblock %}
