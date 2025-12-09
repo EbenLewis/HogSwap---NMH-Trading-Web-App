@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p>Proposed meetup:</p>
+{{ offer.location }}
+{{ offer. }}
+<form action="" method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Confirm offer">
+</form>
+{% endblock content %}

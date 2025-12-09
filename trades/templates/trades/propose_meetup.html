@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Propose meetup</h2>
+<form action="" method="POST">
+    {% csrf_token %}
+    <input type="text" placeholder="Enter location" name="location">
+    <input type="date" name="meet_time">
+    <input type="submit" value="Submit">
+</form>
+{% endblock content %}
