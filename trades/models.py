@@ -9,15 +9,24 @@ class Offer(models.Model):
     sender = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='sent_offers')
     receiver = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='received_offers')
     message = models.TextField(max_length=1000, blank=True, null=True)
-    location = models.CharField(max_length=200)
-    meet_time = models.CharField(max_length=50)
     offered_item = models.CharField(max_length=300)
     created = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=20, choices=[
         ('pending', 'Pending'),
         ('accepted', 'Accepted'),
         ('rejected', 'Rejected'),
+        ('meetup_proposed', 'Meetup Proposed'),
+        ('scheduled', 'Scheduled'),
     ], default='pending')
+
+    proposed_by = models.ForeignKey(CustomUser, null=True, blank=True, related_name='proposed_meetups', on_delete=models.SET_NULL)
+
+    location = models.CharField(max_length=200)
+    meet_time = models.CharField(max_length=50)
+    
+    sender_confirmed_completion = models.BooleanField(default=False)
+    receiver_confirmed_completion = models.BooleanField(default=False)
+
     slug = models.SlugField(unique=True, blank=True)
 
     class Meta:

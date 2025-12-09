@@ -9,15 +9,11 @@ class OfferForm(forms.ModelForm):
         fields = [
             'offered_item',
             'message',
-            'location',
-            'meet_time',
         ]
 
         labels = {
             'offered_item': '',
             'message': '',
-            'location': '',
-            'meet_time': '',
         }
 
         widgets = {
@@ -28,13 +24,5 @@ class OfferForm(forms.ModelForm):
             "message": forms.Textarea(attrs={
                 "class": "w-full p-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF5A5F] h-32 mt-4",
                 "placeholder": "Message to Listing Owner"
-            }),
-            "location": forms.Textarea(attrs={
-                "class": "w-full p-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF5A5F] h-24 mt-4",
-                "placeholder": "Where would you like to meet?"
-            }),
-            "meet_time": forms.NumberInput(attrs={
-                "class": "w-full p-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#FF5A5F] h-24 mt-4",
-                "placeholder": "When would you like to meet?"
             }),
         }
