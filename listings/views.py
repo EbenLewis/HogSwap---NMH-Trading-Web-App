@@ -52,3 +52,19 @@ def edit_listing(request, slug):
         form = ListingForm(instance=instance)
     context = {'form':form}
     return render(request, 'listings/edit_item.html', context)
+
+def delete_listing(request, slug):
+    instance = get_object_or_404(Listing, slug=slug)
+    
+    if request.method == 'POST':
+        confirmation = request.POST.get('confirm')
+        if confirmation == 'delete':
+            instance.delete()
+            return redirect('feed')
+        else:
+            return redirect("listing-details", slug=slug)
+    context = {'listing':instance}
+    return render(request, 'listings/confirm_delete.html', context)
+
+        
+    
