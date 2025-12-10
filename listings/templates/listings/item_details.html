@@ -23,9 +23,9 @@
       <p class="font-bold mt-4">Looking for</p>
       <p>{{ listing.desired_items }}</p>
       {% if listing.owner == request.user %}
-        <a href="" class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4">
-          <i class="fa-solid fa-pen-to-square"></i> Edit
-        </a>
+        <a href= "{% url 'edit-listing' listing.slug %}" class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4">Edit Listing</a>
+        <a href= "{% url 'delete-listing' listing.slug %}" class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4">Delete Listing</a>
+
       {% else %}
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to={{ listing.owner.email }}&su=Interested%20in%20{{ listing.title }}&body=Hi%20{{ listing.owner.first_name }},%0A%0AI'm%20interested%20in%20your%20listing%20on%20HogSwap." 
         class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4">Contact</a>

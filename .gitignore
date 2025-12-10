@@ -1,12 +1,14 @@
+# Database files
 db.sqlite3
-/trades/migrations/
+
+#Virtual environments
 /venv-env/
-/listings/migrations/
-/authentication/migrations/
-/user_profile/migrations/
-venv/__pycache__/
-*.pyc
-*.pyo
-media/
-listing_images/
 venv/
+
+# Python byte-compiled files
+__pycache__/
+*.pyc
+
+# Django Migrations
+migrations/
+!migrations/__init__.py
