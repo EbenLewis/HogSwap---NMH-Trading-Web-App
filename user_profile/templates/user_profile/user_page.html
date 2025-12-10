@@ -8,41 +8,27 @@
 
   <!-- PROFILE PICTURE -->
   <div class="flex flex-col items-center mb-6">
-    <label for="id_profile_pic" style="cursor:pointer;">
-      <div style="
-        width:180px; height:180px; 
-        border-radius:50%;
-        overflow:hidden;
-        border:3px solid #ccc;
-        box-shadow:0 2px 6px rgba(0,0,0,0.12);
-      ">
+    <label for="id_profile_pic" class="cursor-pointer">
+      <div class="w-[180px] h-[180px] rounded-full overflow-hidden border-3 border-gray-300 shadow-md">
         {% if profile.profile_pic %}
-          <img id="profilePreview" src="{{ profile.profile_pic.url }}" style="width:100%; height:100%; object-fit:cover;">
+          <img id="profilePreview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
         {% else %}
-          <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" style="width:100%; height:100%; object-fit:cover;">
+          <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" class="w-full h-full object-cover">
         {% endif %}
       </div>
     </label>
 
     <button onclick="document.getElementById('id_profile_pic').click()"
-            style="
-              margin-top:12px;
-              padding:8px 16px;
-              background:#2563eb;
-              color:white;
-              border-radius:8px;
-              font-weight:600;
-              transition:0.2s;
-            ">
+            class="mt-3 px-4 py-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors cursor-pointer">
       Change Picture
     </button>
   </div>
 
   <!-- USER INFO -->
-  <p><strong>Username:</strong> {{ request.user.username }}</p>
-  <p><strong>Email:</strong> {{ request.user.email }}</p>
+  <p class="mb-2"><strong>Username:</strong> {{ request.user.username }}</p>
+  <p class="mb-2"><strong>Email:</strong> {{ request.user.email }}</p>
 
-  <hr style="margin:20px 0;">
+  <hr class="my-5 border-gray-300">
 
   <h2 class="text-xl font-semibold mb-3">Edit Profile</h2>
 
@@ -50,33 +36,19 @@
     {% csrf_token %}
 
     <!-- BIO -->
-    <div style="
-      padding:16px;
-      border-radius:12px;
-      background:#f3f4f6;
-      border:1px solid #ddd;
-      margin-bottom:20px;
-    ">
-      <label class="font-semibold">{{ form.bio.label }}</label><br>
+    <div class="p-4 rounded-md bg-gray-100 border border-gray-300 mb-5">
+      <label class="font-semibold block mb-2">{{ form.bio.label }}</label>
       {{ form.bio }}
     </div>
 
     <!-- HIDDEN PROFILE PICTURE INPUT -->
-    <div style="display:none;">
+    <div class="hidden">
       {{ form.profile_pic }}
     </div>
 
     <!-- SAVE BUTTON -->
     <button type="submit"
-            style="
-              width:100%;
-              padding:10px;
-              background:#2563eb;
-              color:white;
-              font-weight:600;
-              border-radius:10px;
-              transition:0.2s;
-            ">
+            class="w-full py-2.5 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors">
       Save
     </button>
   </form>
