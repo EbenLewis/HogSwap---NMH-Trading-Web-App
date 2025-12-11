@@ -1,29 +1,48 @@
 from django.db import models
 from django.utils.text import slugify
+from listings.models import Listing
+from authentication.models import CustomUser
 
-class trade(models.Model):
-    USER_OFFERING  = models.CharField(max_length=120)
-    USER_RECIEVING = models.CharField(max_length=120, blank=True, null= True)
-    USER_OFFER_MESSAGE = models.CharField(max_length=1000)
-    USER_OFFER_LOCATION = models.CharField(max_length=200)
-    USER_OFFER_ITEM = models.CharField(max_length=300)
-    USER_HANDOFF_TIME = models.IntegerField()
-    TIME_OFFERED = models.DateTimeField(auto_now_add=True)
+#model for the trade offer
+class Offer(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='offers')
+    sender = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='sent_offers')
+    receiver = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='received_offers')
+    message = models.TextField(max_length=1000, blank=True, null=True)
+    offered_item = models.CharField(max_length=300)
+    created = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, choices=[
+        ('pending', 'Pending'),
+        ('accepted', 'Accepted'),
+        ('rejected', 'Rejected'),
+        ('meetup_proposed', 'Meetup Proposed'),
+        ('scheduled', 'Scheduled'),
+    ], default='pending')
+
+    proposed_by = models.ForeignKey(CustomUser, null=True, blank=True, related_name='proposed_meetups', on_delete=models.SET_NULL)
+
+    location = models.CharField(max_length=200)
+    meet_time = models.CharField(max_length=50)
+    
+    sender_confirmed_completion = models.BooleanField(default=False)
+    receiver_confirmed_completion = models.BooleanField(default=False)
 
     slug = models.SlugField(unique=True, blank=True)
 
+    class Meta:
+        ordering = ['-created']
+    
+    #save function
     def save(self, *args, **kwargs):
         if not self.slug:
-            base_slug = slugify(f"{self.USER_OFFERING}")
+            base_slug = slugify(f"{self.sender.email}-{self.offered_item}")
             slug = base_slug
-            while trade.objects.filter(slug=slug).exists():
+            offernumber = 1
+            while Offer.objects.filter(slug=slug).exists():
                 slug = f"{base_slug}-{offernumber}"
                 offernumber += 1
-        self.slug = slug
+            self.slug = slug
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.USER_OFFERING} offering {self.USER_OFFER_ITEM}"
-    
-
-
+        return f"{self.sender} offering {self.offered_item}"

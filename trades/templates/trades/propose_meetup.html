@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="w-full max-w-md mt-28 mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-6">Propose Meetup</h2>
+    
+    <form action="" method="POST" class="space-y-4">
+        {% csrf_token %}
+        
+        <div>
+            <label for="location" class="block font-medium text-gray-700 mb-2">Location</label>
+            <input type="text" 
+                    id="location"
+                    placeholder="Enter location" 
+                    name="location"
+                    required
+                    class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF5A5F] focus:border-transparent">
+        </div>
+        
+        <div>
+            <label for="meet_time" class="block font-medium text-gray-700 mb-2">Date & Time</label>
+            <input type="datetime-local" 
+                    id="meet_time"
+                    name="meet_time"
+                    required
+                    class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF5A5F] focus:border-transparent">
+        </div>
+        
+        <button type="submit" 
+                class="w-full py-3 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors mt-6 cursor-pointer">
+            Propose Meetup
+        </button>
+    </form>
+</div>
+
+{% endblock content %}

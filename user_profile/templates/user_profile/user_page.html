@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="p-6 max-w-xl mx-auto">
+
+  <h1 class="text-2xl font-bold mb-4">Profile</h1>
+
+  <!-- PROFILE PICTURE -->
+  <div class="flex flex-col items-center mb-6">
+    <label for="id_profile_pic" class="cursor-pointer">
+      <div class="w-[180px] h-[180px] rounded-full overflow-hidden border-3 border-gray-300 shadow-md">
+        {% if profile.profile_pic %}
+          <img id="profilePreview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
+        {% else %}
+          <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" class="w-full h-full object-cover">
+        {% endif %}
+      </div>
+    </label>
+
+    <button onclick="document.getElementById('id_profile_pic').click()"
+            class="mt-3 px-4 py-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors cursor-pointer">
+      Change Picture
+    </button>
+  </div>
+
+  <!-- USER INFO -->
+  <p class="mb-2"><strong>Username:</strong> {{ request.user.username }}</p>
+  <p class="mb-2"><strong>Email:</strong> {{ request.user.email }}</p>
+
+  <hr class="my-5 border-gray-300">
+
+  <h2 class="text-xl font-semibold mb-3">Edit Profile</h2>
+
+  <form id="profileForm" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- BIO -->
+    <div class="p-4 rounded-md bg-gray-100 border border-gray-300 mb-5">
+      <label class="font-semibold block mb-2">{{ form.bio.label }}</label>
+      {{ form.bio }}
+    </div>
+
+    <!-- HIDDEN PROFILE PICTURE INPUT -->
+    <div class="hidden">
+      {{ form.profile_pic }}
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <button type="submit"
+            class="w-full py-2.5 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors">
+      Save
+    </button>
+  </form>
+</div>
+
+<script>
+  // Hide Django's clear checkbox
+  document.querySelectorAll("input[type='checkbox'][name$='-clear'], #id_profile_pic-clear_id")
+    .forEach(el => el.parentElement.style.display = "none");
+
+  const profileInput = document.getElementById('id_profile_pic');
+  const profileForm = document.getElementById('profileForm');
+  const profilePreview = document.getElementById('profilePreview');
+
+  // Auto-submit form when profile pic changes
+  profileInput.addEventListener('change', () => {
+      const file = profileInput.files[0];
+      if (file) {
+          // Instant preview
+          const reader = new FileReader();
+          reader.onload = e => profilePreview.src = e.target.result;
+          reader.readAsDataURL(file);
+      }
+      profileForm.submit();  // submits just the picture, stays on profile page
+  });
+</script>
+{% endblock %}

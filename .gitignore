@@ -1,5 +1,15 @@
-venv/
-env/
-.venv/
-.env/
+# Database files
 db.sqlite3
+media/
+
+#Virtual environments
+/venv-env/
+venv/
+
+# Python byte-compiled files
+__pycache__/
+*.pyc
+
+# Django Migrations
+migrations/
+!migrations/__init__.py

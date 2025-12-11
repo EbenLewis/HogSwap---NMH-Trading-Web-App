@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-[1100px] mx-auto bg-white p-3 font-bold">
+    <h1 class="text-2xl mt-8">Sent offers</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 gap-6 mt-7">
+        {% for offer in sent_offers %}
+            <div class="flex justify-between border-b border-[#E5E5E5] pt-4 pb-6 px-6 grow">
+                {% if offer.status == 'meetup_proposed' %}
+                    <div>
+                        <p>{{ offer.sender }}</p>
+                        <p>Listing: {{ offer.listing }}</p>
+                        <p>Your offer: {{ offer.offered_item }}</p>
+                        <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                        <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                    </div>
+                    <div class="flex flex-col">
+                        <a href="{% url 'confirm-meetup' offer.slug %}">Confirm</a>
+                        <a href="{% url 'propose-meetup' offer.slug %}">Suggest Different</a>
+                    </div>
+                {% elif offer.status == 'scheduled' %}
+                    <div>
+                        <p class="font-medium">Offer status: {{ offer.status }}</p>
+                        <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                        <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                    </div>
+                {% else %}
+                    <div>
+                        <p>{{ offer.sender }}</p>
+                        <p>Listing: {{ offer.listing }}</p>
+                        <p>Your offer: {{ offer.offered_item }}</p>
+                        <p>Offer status: {{ offer.status }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+    <h1 class="text-2xl mt-8">Received offers</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 gap-6 mt-7">
+        {% for offer in received_offers %}
+            {% comment %} <div class="flex flex-col border border-[#E5E5E5] rounded-md pt-4 pb-6 px-6 grow">
+                <p class="font-medium">{{ offer.sender }} wants to trade {{ offer.offered_item }} for {{ offer.listing }}</p>
+                
+                {% if offer.status == 'meetup_proposed' %}
+                    <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                    <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                    <a href="{% url 'confirm-meetup' offer.slug %}">Confirm</a>
+                    <a href="{% url 'propose-meetup' offer.slug %}">Suggest Different</a>
+                {% elif offer.status == 'scheduled' %}
+                    <p class="font-medium">Offer status: {{ offer.status }}</p>
+                    <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                    <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                {% else %}
+                    <p class="font-normal text-sm text-[#717171]">{{ offer.listing.posted|date:"F j, Y" }}</p>
+                    <div class="flex gap-2 items-center mt-auto pt-4">
+                        <a href="{% url 'accept-offer' offer.slug %}"
+                        class="inline-block p-3 bg-[#4FC943] hover:bg-[#44AF3B] font-medium text-white rounded-md">Accept</a>
+                        <a href="{% url 'reject-offer' offer.slug %}"
+                        class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded-md">Reject</a>
+                    </div>
+                {% endif %}
+            </div> {% endcomment %}
+            <div class="flex justify-between border-b border-[#E5E5E5] pt-4 pb-6 px-6 grow">
+                {% if offer.status == 'meetup_proposed' %}
+                    <div>
+                        <p>{{ offer.sender }}</p>
+                        <p>Listing: {{ offer.listing }}</p>
+                        <p>Offered item: {{ offer.offered_item }}</p>
+                        <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                        <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                    </div>
+                    <div class="flex flex-col">
+                        <a href="{% url 'confirm-meetup' offer.slug %}">Confirm</a>
+                        <a href="{% url 'propose-meetup' offer.slug %}">Suggest Different</a>
+                    </div>
+                {% elif offer.status == 'scheduled' %}
+                    <div>
+                        <p class="font-medium">Offer status: {{ offer.status }}</p>
+                        <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
+                        <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                    </div>
+                {% else %}
+                    <div class="font-medium">
+                        <p>{{ offer.sender }}</p>
+                        <p>Listing: {{ offer.listing }}</p>
+                        <p>Offered item: {{ offer.offered_item }}</p>
+                        <p>Offer status: {{ offer.status }}</p>
+                        <div class="flex gap-2 items-center mt-auto pt-4">
+                            <a href="{% url 'accept-offer' offer.slug %}"
+                            class="inline-block p-3 bg-[#4FC943] hover:bg-[#44AF3B] font-medium text-white rounded-md">Accept</a>
+                            <a href="{% url 'reject-offer' offer.slug %}"
+                            class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded-md">Reject</a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}
