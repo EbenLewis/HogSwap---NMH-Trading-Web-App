@@ -312,6 +312,9 @@
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
   }
+  .box-border {
+    box-sizing: border-box;
+  }
   .block {
     display: block;
   }

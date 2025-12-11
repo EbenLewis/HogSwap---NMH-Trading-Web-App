@@ -16,7 +16,6 @@ def feed(request):
     context = {'listings':listings, 'categories':Listing.CATEGORY_CHOICES}
     return render(request, 'listings/feed.html', context)
 
-
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
     context = {'listing':listing}
@@ -40,12 +39,33 @@ def post_item(request):
 def about(request):
     return render(request, 'listings/about.html')
 
-'''
-@login_required
-def update_item(request):
-    return render(request, 'listings/post_item.html')
+#edit listing (only appears if listing belongs to user)
+def edit_listing(request, slug):
+    instance = get_object_or_404(Listing, slug=slug)
+    if request.method == 'POST':
+        form = ListingForm(request.POST, request.FILES, instance=instance)
+        if form.is_valid():
+            listing = form.save(commit=False)
+            listing.save()
+            return redirect('feed')
+    else:
+        form = ListingForm(instance=instance)
+    context = {'form':form}
+    return render(request, 'listings/edit_item.html', context)
 
-@login_required
-def delete_item(request):
-    return render(request, 'listings/post_item.html')
-'''
+#delete listing (button only appears if the user is logged )
+def delete_listing(request, slug):
+    instance = get_object_or_404(Listing, slug=slug)
+    
+    if request.method == 'POST':
+        confirmation = request.POST.get('confirm')
+        if confirmation == 'delete':
+            instance.delete()
+            return redirect('feed')
+        else:
+            return redirect("listing-details", slug=slug)
+    context = {'listing':instance}
+    return render(request, 'listings/confirm_delete.html', context)
+
+        
+    

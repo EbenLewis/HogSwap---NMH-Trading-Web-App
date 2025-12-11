@@ -86,7 +86,7 @@ def propose_meetup(request, slug):
     """
 
     if request.user not in [offer.sender, offer.receiver]:
-        messages.error('You do not have permission to propose meetup')
+        messages.error(request, 'You do not have permission to propose meetup')
         return redirect('my-offers')
 
     if request.method == 'POST':
