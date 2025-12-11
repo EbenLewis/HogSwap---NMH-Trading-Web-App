@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class= 'h-screen flex items-center flex-col justify-center'>
-    <div class = 'box-border p-6 border-2 border-gray-300 rounded-md mt-4'>
-    <h2 class='font-bold text-3xl items-center justify-center'>{{ action }}</h2>
-        <form action="" method="POST" class="">
-            {% csrf_token %}
-            <input class= 'inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4 justify-center' type="submit" name="accept_offer" value="Confirm">
-        </form>
-    </div>
+<div class= 'flex items-center flex-col justify-center mt-28'>
+    <h2 class='font-medium text-xl items-center justify-center'>{{ action }}</h2>
+    <form action="" method="POST" class="">
+        {% csrf_token %}
+        <input class= "inline-block p-3 bg-[#4FC943] hover:bg-[#44AF3B] font-medium text-white rounded mt-4 justify-center cursor-pointer" 
+        type="submit" name="accept_offer" value="Confirm">
+    </form>
 </div>
 {% endblock content %}
