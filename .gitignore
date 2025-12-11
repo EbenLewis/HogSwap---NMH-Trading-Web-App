@@ -1,5 +1,6 @@
 # Database files
 db.sqlite3
+media/
 
 #Virtual environments
 /venv-env/
