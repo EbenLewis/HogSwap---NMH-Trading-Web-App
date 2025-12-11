@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-<p>Proposed meetup:</p>
+<h1 >Proposed meetup:</h1>
 {{ offer.location }}
 {{ offer. }}
-<form action="" method="POST">
+<form action='' class='font-bold text-3xl items-center justify-center' method="POST">
     {% csrf_token %}
-    <input type="submit" value="Confirm offer">
+    <input class= 'inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4 justify-center' type="submit" value="Confirm offer">
 </form>
 {% endblock content %}

@@ -16,7 +16,6 @@ def feed(request):
     context = {'listings':listings, 'categories':Listing.CATEGORY_CHOICES}
     return render(request, 'listings/feed.html', context)
 
-
 def item_details(request, slug):
     listing = get_object_or_404(Listing, slug=slug)
     context = {'listing':listing}
@@ -40,6 +39,7 @@ def post_item(request):
 def about(request):
     return render(request, 'listings/about.html')
 
+#edit listing (only appears if listing belongs to user)
 def edit_listing(request, slug):
     instance = get_object_or_404(Listing, slug=slug)
     if request.method == 'POST':
@@ -53,6 +53,7 @@ def edit_listing(request, slug):
     context = {'form':form}
     return render(request, 'listings/edit_item.html', context)
 
+#delete listing (button only appears if the user is logged )
 def delete_listing(request, slug):
     instance = get_object_or_404(Listing, slug=slug)
     
