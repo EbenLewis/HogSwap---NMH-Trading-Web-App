@@ -35,6 +35,8 @@
           <p>Login to make an offer!</p>
         {% endif %}
       {% endif %}
+      <a href="{% url 'user_page' email=user.email %}" class="block px-4 py-2 cursor-pointer hover:bg-gray-100">Profile</a>
+
     </div>
   </div>
 </div>
