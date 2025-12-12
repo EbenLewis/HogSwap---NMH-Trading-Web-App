@@ -1,12 +1,68 @@
-{%extends "base.html"%}
-{%block content%}
+{% extends "base.html" %}
+
+{% block content %}
 <div class="max-w-[450px] sm:max-w-[600px] lg:max-w-[1000px] mx-auto mt-6">
     <h1 class="font-bold text-3xl">Make an offer</h1>
 
-    <form method="POST">
+    {% if listing %}
+        <div class="mt-4 flex gap-4 items-center">
+            {% if listing.image %}
+                <img src="{{ listing.image.url }}"
+                     alt="{{ listing.title }}"
+                     class="w-24 h-24 object-cover rounded-xl border border-gray-200">
+            {% endif %}
+            <div>
+                <p class="text-sm text-gray-500">You are making an offer for:</p>
+                <p class="text-lg font-semibold">{{ listing.title }}</p>
+                <p class="text-sm text-gray-500">{{ listing.owner }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="mt-6 space-y-4">
         {% csrf_token %}
-        {{ form.as_p }}
-        <input type="submit" value="Submit Offer" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">
+        {{ form.non_field_errors }}
+
+        <div>
+            <label for="{{ form.offered_item.id_for_label }}" class="block font-medium mb-1">
+                What are you offering?
+            </label>
+            {{ form.offered_item }}
+        </div>
+
+        <div>
+            <label for="{{ form.offered_image.id_for_label }}" class="block font-medium mb-1">
+                Offered image (optional)
+            </label>
+            {{ form.offered_image }}
+        </div>
+
+        <div>
+            <label for="{{ form.message.id_for_label }}" class="block font-medium mb-1">
+                Message (optional)
+            </label>
+            {{ form.message }}
+        </div>
+
+        <div>
+            <label for="{{ form.location.id_for_label }}" class="block font-medium mb-1">
+                Proposed meet location (optional)
+            </label>
+            {{ form.location }}
+        </div>
+
+        <div>
+            <label for="{{ form.meet_time.id_for_label }}" class="block font-medium mb-1">
+                Proposed meet time (optional)
+            </label>
+            {{ form.meet_time }}
+        </div>
+
+        <input
+            type="submit"
+            value="Submit Offer"
+            class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl"
+        >
     </form>
 </div>
-{%endblock content%}
+{% endblock content %}
