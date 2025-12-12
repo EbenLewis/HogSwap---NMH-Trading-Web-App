@@ -8,7 +8,10 @@ class OfferForm(forms.ModelForm):
 
         fields = [
             'offered_item',
+            'offered_image',
             'message',
+            "location",
+            "meet_time",
         ]
 
         labels = {
