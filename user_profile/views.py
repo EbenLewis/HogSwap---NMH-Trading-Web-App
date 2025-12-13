@@ -1,29 +1,28 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth import get_user_model
 from .models import UserProfile
+
+CustomUser = get_user_model()
 from .forms import ProfilePicForm
 
-@login_required
-def user_page(request):
-    # Ensure profile exists
-    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+def user_page(request, email):
+    user_obj = get_object_or_404(CustomUser, email=email)
+    profile, _ = UserProfile.objects.get_or_create(user=user_obj)
 
-    if request.method == 'POST':
+    is_owner = request.user == user_obj
+
+    if request.method == 'POST' and is_owner:
         form = ProfilePicForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
-
-            # Check if the submission included only a profile picture
-            if 'profile_pic' in request.FILES:
-                # Stay on the profile page
-                return redirect('user_page')
-            else:
-                # Bio or other fields updated via Save button → redirect home
-                return redirect('/')
+            return redirect('user_page', email=email)
     else:
-        form = ProfilePicForm(instance=profile)
+        form = ProfilePicForm(instance=profile) if is_owner else None
 
     return render(request, 'user_profile/user_page.html', {
         'profile': profile,
         'form': form,
+        'is_owner': is_owner,
+        'user_obj': user_obj,
     })
+
