@@ -15,7 +15,7 @@ def user_page(request, email):
         form = ProfilePicForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
-            return redirect('user_page', email=email)
+            return redirect('/', email=email)
     else:
         form = ProfilePicForm(instance=profile) if is_owner else None
 
