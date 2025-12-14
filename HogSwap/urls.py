@@ -6,9 +6,9 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('listings.urls')),      
-    path('trades/', include('trades.urls')),   
     path('auth/', include('authentication.urls')),  
     path('profile/', include('user_profile.urls')),
+    path('', include('trades.urls')),
 ]
 
 

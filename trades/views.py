@@ -152,3 +152,6 @@ def complete_offer(request, offer_id):
 
     offer.save()
     return redirect('my-offers')
+def trading_rules(request):
+    return render(request, 'trades/trading_rules.html')
+x
