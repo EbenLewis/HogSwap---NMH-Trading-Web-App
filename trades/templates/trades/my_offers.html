@@ -5,7 +5,7 @@
     <h1 class="text-2xl mt-8">Sent offers</h1>
     <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 gap-6 mt-7">
         {% for offer in sent_offers %}
-            <div class="flex justify-between border-b border-[#E5E5E5] pt-4 pb-6 px-6 grow">
+            <div class="flex justify-between border-b border-black pt-4 pb-6 px-6 grow ">
                 <div class="flex gap-4">
                     {# Image for sent offers #}
                     {% if offer.offered_image %}
@@ -42,8 +42,8 @@
                 {# Right-side buttons (only for meetup_proposed, like before) #}
                 {% if offer.status == 'meetup_proposed' %}
                     <div class="flex flex-col text-sm font-normal">
-                        <a href="{% url 'confirm-meetup' offer.slug %}" class="mb-1 underline">Confirm</a>
-                        <a href="{% url 'propose-meetup' offer.slug %}" class="underline">Suggest Different</a>
+                        <a href="{% url 'confirm-meetup' offer.slug %}" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">Confirm</a>
+                        <a href="{% url 'propose-meetup' offer.slug %}" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">Suggest Different</a>
                     </div>
                 {% endif %}
             </div>
@@ -53,7 +53,7 @@
     <h1 class="text-2xl mt-8">Received offers</h1>
     <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 gap-6 mt-7">
         {% for offer in received_offers %}
-            <div class="flex justify-between border-b border-[#E5E5E5] pt-4 pb-6 px-6 grow">
+            <div class="flex justify-between border-b border-black pt-4 pb-6 px-6 grow">
                 <div class="flex gap-4">
                     {# Image for received offers #}
                     {% if offer.offered_image %}
@@ -87,11 +87,11 @@
                     </div>
                 </div>
 
-                {# Right side buttons for non-meetup statuses (your original Accept/Reject) #}
+                {# Right side buttons for non-meetup statuses (original Accept/Reject) #}
                 {% if offer.status == 'meetup_proposed' %}
                     <div class="flex flex-col text-sm font-normal">
-                        <a href="{% url 'confirm-meetup' offer.slug %}" class="mb-1 underline">Confirm</a>
-                        <a href="{% url 'propose-meetup' offer.slug %}" class="underline">Suggest Different</a>
+                        <a href="{% url 'confirm-meetup' offer.slug %}" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">Confirm</a>
+                        <a href="{% url 'propose-meetup' offer.slug %}" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">Suggest Different</a>
                     </div>
                 {% elif offer.status != 'scheduled' %}
                     <div class="flex gap-2 items-center mt-auto pt-4">
