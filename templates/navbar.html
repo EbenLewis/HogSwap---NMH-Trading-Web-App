@@ -10,6 +10,10 @@
             {% if request.resolver_match.url_name == 'feed' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">CATALOG</a>
             <a href="{% url 'my-offers' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
             {% if request.resolver_match.url_name == 'my-offers' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">MY OFFERS</a>
+            <a href="{% url 'trading-rules' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
+{% if request.resolver_match.url_name == 'trading-rules' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">
+TRADING RULES
+</a>
             <a href="{% url 'about' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
             {% if request.resolver_match.url_name == 'about' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">ABOUT</a>
         </nav>
