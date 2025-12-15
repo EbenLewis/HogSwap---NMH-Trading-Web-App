@@ -55,7 +55,7 @@ class Offer(models.Model):
 
     # optional at first; filled in when proposing meetup
     location = models.CharField(max_length=200, blank=True)
-    meet_time = models.CharField(max_length=50, blank=True)
+    meet_time = models.DateTimeField(null=True, blank=True)
 
     sender_confirmed_completion = models.BooleanField(default=False)
     receiver_confirmed_completion = models.BooleanField(default=False)

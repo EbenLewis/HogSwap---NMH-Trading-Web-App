@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.utils.dateparse import parse_datetime
 from django.contrib import messages
 
 from .models import Offer
@@ -100,7 +101,9 @@ def propose_meetup(request, slug):
 
     if request.method == 'POST':
         offer.location = request.POST.get('location')
-        offer.meet_time = request.POST.get('meet_time')
+        meet_time_str = request.POST.get('meet_time')
+        if meet_time_str:
+            offer.meet_time = parse_datetime(meet_time_str)
         offer.proposed_by = request.user
         offer.status = 'meetup_proposed'
         offer.save()
