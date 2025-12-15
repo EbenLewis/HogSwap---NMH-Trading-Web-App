@@ -66,6 +66,3 @@ def delete_listing(request, slug):
             return redirect("listing-details", slug=slug)
     context = {'listing':instance}
     return render(request, 'listings/confirm_delete.html', context)
-
-        
-    

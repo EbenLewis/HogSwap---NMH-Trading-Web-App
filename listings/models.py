@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.text import slugify
 from django.conf import settings
 
+
 class Listing(models.Model):
     CATEGORY_CLOTHING = "CLOTHING"
     CATEGORY_SNACKS = "FOOD"
@@ -22,7 +23,7 @@ class Listing(models.Model):
         (CATEGORY_PERSONAL_CARE, "Personal Care"),
         (CATEGORY_OTHER, "Other"),
     ]
-    
+
     CONDITION_BRAND_NEW = "BRAND NEW"
     CONDITION_LIKE_NEW = "LIKE NEW"
     CONDITION_GOOD = "GOOD"
@@ -39,7 +40,7 @@ class Listing(models.Model):
 
     title = models.CharField(max_length=255)
     description = models.TextField()
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default=CATEGORY_OTHER)
     condition = models.CharField(max_length=20, choices=CONDITION_CHOICES, default=CONDITION_BRAND_NEW)
     desired_items = models.TextField()
@@ -50,7 +51,14 @@ class Listing(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            base_slug = slugify(self.title)
+            slug = base_slug
+            counter = 1
+            # ensure unique slug
+            while Listing.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
         super().save(*args, **kwargs)
 
     class Meta:

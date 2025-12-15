@@ -10,6 +10,10 @@
             {% if request.resolver_match.url_name == 'feed' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">CATALOG</a>
             <a href="{% url 'my-offers' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
             {% if request.resolver_match.url_name == 'my-offers' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">MY OFFERS</a>
+            <a href="{% url 'trading-rules' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
+{% if request.resolver_match.url_name == 'trading-rules' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">
+TRADING RULES
+</a>
             <a href="{% url 'about' %}" class="border-b-2 hover:border-[#FF5A5F] transition-colors 
             {% if request.resolver_match.url_name == 'about' %}border-[#FF5A5F]{% else %}border-transparent{% endif %}">ABOUT</a>
         </nav>
@@ -29,7 +33,8 @@
                     </span>
 
                     <div class="absolute right-0 invisible group-hover:visible bg-white border border-gray-300 mt-1 rounded-sm w-40">
-                        <a href="{% url 'user_page' %}" class="block px-4 py-2 cursor-pointer hover:bg-gray-100">Profile</a>
+<a href="{% url 'user_page' email=user.email %}" class="block px-4 py-2 cursor-pointer hover:bg-gray-100">Profile</a>
+
                         <a href="{% url 'logout' %}" class="block px-4 py-2 cursor-pointer hover:bg-gray-100 text-red-500">Logout</a>
                     </div>
                 </div>
@@ -56,7 +61,7 @@
                 <a href="{% url 'post-listing' %}" class="py-2 px-4 bg-[#FF5A5F] hover:bg-[#E04E53] text-white rounded-md text-center font-medium">
                     <i class="fa-solid fa-plus mr-2"></i>Post Item
                 </a>
-                <a href="{% url 'user_page' %}" class="py-2 px-4 hover:bg-gray-100 rounded-md">Profile</a>
+                <a href="{% url 'user_page' email=user.email %}" class="py-2 px-4 hover:bg-gray-100 rounded-md">Profile</a>
                 <a href="{% url 'logout' %}" class="py-2 px-4 hover:bg-gray-100 rounded-md text-red-500">Logout</a>
             {% else %}
                 <a href="{% url 'login' %}" class="px-6 py-3 border-2 border-[#FF5A5F] rounded-4xl hover:bg-[#FF5A5F] text-[#FF5A5F] hover:text-[#FAFAFA] font-medium">LOGIN</a>

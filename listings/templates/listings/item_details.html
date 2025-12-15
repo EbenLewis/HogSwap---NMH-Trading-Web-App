@@ -35,6 +35,11 @@
           <p>Login to make an offer!</p>
         {% endif %}
       {% endif %}
+     <a href="{% url 'user_page' email=listing.owner.email %}"
+   class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded mt-4">
+   View Seller Profile
+</a>
+
     </div>
   </div>
 </div>

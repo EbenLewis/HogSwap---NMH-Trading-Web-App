@@ -3,76 +3,103 @@
 
 {% block content %}
 <div class="p-6 max-w-xl mx-auto">
-
   <h1 class="text-2xl font-bold mb-4">Profile</h1>
 
   <!-- PROFILE PICTURE -->
   <div class="flex flex-col items-center mb-6">
-    <label for="id_profile_pic" class="cursor-pointer">
-      <div class="w-[180px] h-[180px] rounded-full overflow-hidden border-3 border-gray-300 shadow-md">
-        {% if profile.profile_pic %}
-          <img id="profilePreview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
-        {% else %}
-          <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" class="w-full h-full object-cover">
-        {% endif %}
-      </div>
-    </label>
+    <div class="w-[180px] h-[180px] rounded-full overflow-hidden border-3 border-gray-300 shadow-md mb-3">
+      {% if profile.profile_pic %}
+        <img id="profilePreview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
+      {% else %}
+        <img id="profilePreview" src="{% static 'images/default-avatar.png' %}" class="w-full h-full object-cover">
+      {% endif %}
+    </div>
 
-    <button onclick="document.getElementById('id_profile_pic').click()"
-            class="mt-3 px-4 py-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors cursor-pointer">
-      Change Picture
-    </button>
+    {% if is_owner %}
+      <button onclick="document.getElementById('id_profile_pic').click()"
+              class="px-4 py-2 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors mb-3">
+        Change Picture
+      </button>
+    {% endif %}
+
+    <!-- DISPLAY NAME -->
+    {% if is_owner %}
+      <input type="text" id="displayNameInput" name="display_name"
+             value="{{ profile.display_name|default:user_obj.email }}"
+             class="text-xl font-semibold w-full border-b border-gray-300 focus:outline-none focus:border-[#FF5A5F] text-center mb-2">
+    {% else %}
+      <h2 class="text-xl font-semibold mt-3 text-center">
+        {{ profile.display_name|default:user_obj.email }}
+      </h2>
+    {% endif %}
   </div>
 
-  <!-- USER INFO -->
-  <p class="mb-2"><strong>Username:</strong> {{ request.user.username }}</p>
-  <p class="mb-2"><strong>Email:</strong> {{ request.user.email }}</p>
+  <!-- EMAIL (always view-only) -->
+  <div class="mb-4">
+    <label class="font-semibold block mb-1">Email</label>
+    <p class="p-2 border rounded bg-gray-100">{{ user_obj.email }}</p>
+  </div>
 
-  <hr class="my-5 border-gray-300">
+  <!-- EDIT SECTION (OWNER ONLY) -->
+  {% if is_owner %}
+    <form id="profileForm" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
 
-  <h2 class="text-xl font-semibold mb-3">Edit Profile</h2>
+      <!-- HIDDEN PROFILE PIC INPUT -->
+      <div class="hidden">
+        {{ form.profile_pic }}
+      </div>
 
-  <form id="profileForm" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
+      <!-- BIO -->
+      <div class="p-4 rounded-md bg-gray-100 border border-gray-300 mb-5">
+        <label class="font-semibold block mb-2">{{ form.bio.label }}</label>
+        {{ form.bio }}
+      </div>
 
-    <!-- BIO -->
-    <div class="p-4 rounded-md bg-gray-100 border border-gray-300 mb-5">
-      <label class="font-semibold block mb-2">{{ form.bio.label }}</label>
-      {{ form.bio }}
+      <button type="submit"
+              class="w-full py-2.5 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors">
+        Save
+      </button>
+    </form>
+  {% else %}
+    <!-- Non-owner view: just show bio -->
+    <div class="mt-4 p-4 bg-gray-50 border border-gray-200 rounded">
+      {% if profile.bio %}
+        <p>{{ profile.bio }}</p>
+      {% else %}
+        <p class="italic text-gray-400">No bio provided.</p>
+      {% endif %}
     </div>
-
-    <!-- HIDDEN PROFILE PICTURE INPUT -->
-    <div class="hidden">
-      {{ form.profile_pic }}
-    </div>
-
-    <!-- SAVE BUTTON -->
-    <button type="submit"
-            class="w-full py-2.5 bg-[#FF5A5F] hover:bg-[#E04E53] text-white font-semibold rounded-md transition-colors">
-      Save
-    </button>
-  </form>
+  {% endif %}
 </div>
 
+{% if is_owner %}
 <script>
-  // Hide Django's clear checkbox
-  document.querySelectorAll("input[type='checkbox'][name$='-clear'], #id_profile_pic-clear_id")
-    .forEach(el => el.parentElement.style.display = "none");
-
   const profileInput = document.getElementById('id_profile_pic');
   const profileForm = document.getElementById('profileForm');
   const profilePreview = document.getElementById('profilePreview');
+  const displayNameInput = document.getElementById('displayNameInput');
 
-  // Auto-submit form when profile pic changes
-  profileInput.addEventListener('change', () => {
+  // Hide clear checkboxes
+  document.querySelectorAll(
+    "input[type='checkbox'][name$='-clear'], #id_profile_pic-clear_id"
+  ).forEach(el => el.parentElement.style.display = "none");
+
+  // Profile pic preview + auto submit
+  profileInput?.addEventListener('change', () => {
       const file = profileInput.files[0];
       if (file) {
-          // Instant preview
           const reader = new FileReader();
           reader.onload = e => profilePreview.src = e.target.result;
           reader.readAsDataURL(file);
       }
-      profileForm.submit();  // submits just the picture, stays on profile page
+      profileForm.submit();
+  });
+
+  // Inline display name update on blur
+  displayNameInput?.addEventListener('blur', () => {
+      profileForm.submit();
   });
 </script>
+{% endif %}
 {% endblock %}
