@@ -28,9 +28,8 @@ HogSwap gives students a simple way to trade items, reduce waste, and keep usefu
 - Login and registration limited to NMH email addresses  
 - Profile page with:
   - Username and email  
-  - Profile picture  
-  - Active listings  
-  - Full trade history  
+  - Profile picture
+  - User bio
 
 ### Posting Items
 - Upload an image  
@@ -58,6 +57,7 @@ cd hogswap
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+python manage.py makemigrations
 python manage.py migrate
 python manage.py runserver
 
