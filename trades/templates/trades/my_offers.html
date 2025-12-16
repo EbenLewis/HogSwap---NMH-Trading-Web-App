@@ -7,7 +7,6 @@
         {% for offer in sent_offers %}
             <div class="flex justify-between border-b border-black pt-4 pb-6 px-6 grow ">
                 <div class="flex gap-4">
-                    {# Image for sent offers #}
                     {% if offer.offered_image %}
                         <img src="{{ offer.offered_image.url }}"
                              alt="Your offered item"
@@ -16,9 +15,12 @@
                         <img src="{{ offer.listing.image.url }}"
                              alt="{{ offer.listing.title }}"
                              class="w-24 h-24 object-cover rounded-lg border border-gray-200">
+                    {% else %}
+                        <div class="w-24 h-24 bg-gray-100 rounded-md flex items-center justify-center text-gray-400 text-xs">
+                            No image
+                        </div>
                     {% endif %}
 
-                    {# Text content based on status #}
                     <div>
                         {% if offer.status == 'meetup_proposed' %}
                             <p>{{ offer.sender }}</p>
@@ -29,7 +31,11 @@
                         {% elif offer.status == 'scheduled' %}
                             <p class="font-medium">Offer status: {{ offer.status }}</p>
                             <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
-                            <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                            {% if offer.meet_time %}
+                                <p class="font-medium">Proposed meet time: {{ offer.meet_time|date:"F j, Y, P" }}</p>
+                            {% else %}
+                                <p class="font-medium">Proposed meet time: Not set</p>
+                            {% endif %}
                         {% else %}
                             <p>{{ offer.sender }}</p>
                             <p>Listing: {{ offer.listing }}</p>
@@ -39,7 +45,6 @@
                     </div>
                 </div>
 
-                {# Right-side buttons (only for meetup_proposed, like before) #}
                 {% if offer.status == 'meetup_proposed' %}
                     <div class="flex flex-col text-sm font-normal">
                         <a href="{% url 'confirm-meetup' offer.slug %}" class="bg-[#FF5A5F] hover:bg-[#E04E53] py-3 cursor-pointer px-6 mt-4 text-white font-medium rounded-xl">Confirm</a>
@@ -59,11 +64,15 @@
                     {% if offer.offered_image %}
                         <img src="{{ offer.offered_image.url }}"
                              alt="Offered item"
-                             class="w-24 h-24 object-cover rounded-lg border border-gray-200">
+                             class="w-24 h-24 object-cover rounded-md border border-gray-200">
                     {% elif offer.listing.image %}
                         <img src="{{ offer.listing.image.url }}"
                              alt="{{ offer.listing.title }}"
                              class="w-24 h-24 object-cover rounded-lg border border-gray-200">
+                    {% else %}
+                        <div class="w-24 h-24 bg-gray-100 rounded-md flex items-center justify-center text-gray-400 text-xs">
+                            No image
+                        </div>
                     {% endif %}
 
                     {# Text content based on status #}
@@ -77,7 +86,7 @@
                         {% elif offer.status == 'scheduled' %}
                             <p class="font-medium">Offer status: {{ offer.status }}</p>
                             <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
-                            <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                            <p class="font-medium">Proposed meet time: {{ offer.meet_time|date:"F j, Y, P" }}</p>
                         {% else %}
                             <p>{{ offer.sender }}</p>
                             <p>Listing: {{ offer.listing }}</p>
