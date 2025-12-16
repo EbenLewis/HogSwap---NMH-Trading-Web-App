@@ -1,0 +1,21 @@
+{% load static %}
+<footer class="bg-gray-100 mt-14">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <a href="{% url 'feed' %}" class=""><img src="{% static 'img/logo.svg' %}" alt=""></a>
+            </div>
+            
+            <div class="flex gap-6 text-sm">
+                <a href="{% url 'feed' %}" class="text-gray-600 hover:text-[#FF5A5F] transition-colors">Catalog</a>
+                <a href="{% url 'feed' %}" class="text-gray-600 hover:text-[#FF5A5F] transition-colors">My Offers</a>
+                <a href="{% url 'trading-rules' %}" class="text-gray-600 hover:text-[#FF5A5F] transition-colors">Trading Rules</a>
+                <a href="{% url 'about' %}" class="text-gray-600 hover:text-[#FF5A5F] transition-colors">About</a>
+            </div>
+        </div>
+        
+        <div class="text-center mt-6 pt-6">
+            <p class="text-sm text-gray-500">&copy; 2025 HogSwap. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
