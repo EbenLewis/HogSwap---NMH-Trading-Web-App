@@ -53,11 +53,23 @@ HogSwap gives students a simple way to trade items, reduce waste, and keep usefu
 ## Running the Project
 
 ```sh
-git clone https://github.com/your-username/hogswap.git
-cd hogswap
+git clone https://github.com/EbenLewis/HogSwap---NMH-Trading-Web-App.git
+cd HogSwap---NMH-Trading-Web-App
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+
+mkdir -p listings/migrations
+mkdir -p authentication/migrations
+mkdir -p trades/migrations
+mkdir -p user_profile/migrations
+
+touch listings/migrations/__init__.py
+touch authentication/migrations/__init__.py
+touch trades/migrations/__init__.py
+touch user_profile/migrations/__init__.py
+
+python manage.py makemigrations
 python manage.py migrate
 python manage.py runserver
 
