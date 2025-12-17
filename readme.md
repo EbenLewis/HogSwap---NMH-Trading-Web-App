@@ -28,9 +28,8 @@ HogSwap gives students a simple way to trade items, reduce waste, and keep usefu
 - Login and registration limited to NMH email addresses  
 - Profile page with:
   - Username and email  
-  - Profile picture  
-  - Active listings  
-  - Full trade history  
+  - Profile picture
+  - User bio
 
 ### Posting Items
 - Upload an image  
