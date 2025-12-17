@@ -1,15 +1,125 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-6 py-12">
-    <h1 class="text-3xl font-bold mb-6">Trading Rules</h1>
+<style>
+  .rules-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    background: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
 
-    <ul class="space-y-4 text-lg">
-        <li>• Items must be accurately described</li>
-        <li>• Meet in public campus locations</li>
-        <li>• No prohibited items</li>
-        <li>• Respect other users</li>
-        <li>• Report suspicious activity</li>
+  .rules-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .rules-subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+
+  .rules-section {
+    margin-bottom: 2rem;
+  }
+
+  .rules-section h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #7b2cbf;
+    padding-left: 0.6rem;
+  }
+
+  .rules-section ul {
+    padding-left: 1.2rem;
+  }
+
+  .rules-section li {
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .rules-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+    font-weight: 500;
+    text-align: center;
+    color: #333;
+  }
+</style>
+
+<div class="rules-container">
+  <h1 class="rules-title">HogSwap Community Rules</h1>
+  <p class="rules-subtitle">
+    HogSwap is a student-run trading platform for the NMH community.
+    To keep exchanges fair, safe, and respectful, all users must follow these rules.
+  </p>
+
+  <div class="rules-section">
+    <h3>Eligibility</h3>
+    <ul>
+      <li>Only students with a valid <strong>@nmhschool.org</strong> email may use HogSwap.</li>
+      <li>Accounts are personal and may not be shared.</li>
     </ul>
+  </div>
+
+  <div class="rules-section">
+    <h3>Listings</h3>
+    <ul>
+      <li>Items must be owned by the seller and accurately described.</li>
+      <li>Photos and descriptions must reflect the item’s real condition.</li>
+      <li>Prohibited items include alcohol, drugs, weapons, stolen goods, or anything against NMH rules or local law.</li>
+      <li>Services, money lending, or off-platform commercial sales are not allowed.</li>
+    </ul>
+  </div>
+
+  <div class="rules-section">
+    <h3>Offers & Agreements</h3>
+    <ul>
+      <li>Trades are based on mutual agreement between students.</li>
+      <li>Once an offer is accepted, both parties are expected to follow through.</li>
+      <li>Backing out after acceptance without explanation may result in account restrictions.</li>
+      <li>HogSwap does not enforce trades but records offer history to promote accountability.</li>
+    </ul>
+  </div>
+
+  <div class="rules-section">
+    <h3>Meetups & Exchanges</h3>
+    <ul>
+      <li>Trades should take place in public, agreed-upon campus locations.</li>
+      <li>Users are responsible for their own safety during exchanges.</li>
+      <li>HogSwap is not liable for lost, damaged, or misrepresented items.</li>
+    </ul>
+  </div>
+
+  <div class="rules-section">
+    <h3>Conduct</h3>
+    <ul>
+      <li>Be respectful in messages and negotiations.</li>
+      <li>No harassment, pressure tactics, or repeated spam offers.</li>
+      <li>Misuse of the platform may lead to suspension or removal.</li>
+    </ul>
+  </div>
+
+  <div class="rules-section">
+    <h3>Reporting</h3>
+    <ul>
+      <li>Users may report inappropriate listings, behavior, or disputes.</li>
+      <li>Repeated or serious violations may result in permanent account removal.</li>
+    </ul>
+  </div>
+
+  <div class="rules-footer">
+    By using HogSwap, you agree to trade honestly, communicate clearly,
+    and help maintain a trusted campus marketplace.
+  </div>
 </div>
 {% endblock %}
