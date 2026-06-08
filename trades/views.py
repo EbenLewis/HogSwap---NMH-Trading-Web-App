@@ -85,7 +85,6 @@ def reject_offer(request, slug):
     context = {'action': action, 'offer': offer}
     return render(request, 'trades/accept_reject_offer.html', context)
 
-
 # view for proposing meetup
 @login_required
 def propose_meetup(request, slug):
