@@ -4,6 +4,7 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib import messages
 from .models import CustomUser
 
+'''
 def signup_view(request):
     if request.method == "POST":
         form = CustomUserCreationForm(request.POST)
@@ -76,6 +77,7 @@ def login_view(request):
         login(request, user)
         return redirect('feed')
     return render(request, 'authentication/login_register.html', {'page': 'login'})
+'''
 
 def logout_view(request):
     logout(request)
