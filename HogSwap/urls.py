@@ -9,7 +9,7 @@ urlpatterns = [
     path('auth/', include('authentication.urls')),  
     path('profile/', include('user_profile.urls')),
     path('', include('trades.urls')),
-    path('accounts/', include('allauth.urls')),
+    path("accounts/", include("allauth.urls")),
 ]
 
 
