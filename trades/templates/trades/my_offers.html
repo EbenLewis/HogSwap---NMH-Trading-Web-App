@@ -83,6 +83,11 @@
                             <p>Offered item: {{ offer.offered_item }}</p>
                             <p class="font-medium">Proposed meet location: {{ offer.location }}</p>
                             <p class="font-medium">Proposed meet time: {{ offer.meet_time }}</p>
+                            <div class="flex gap-2 items-center mt-auto pt-4">
+                                <a href="{% url 'accept-offer' offer.slug %}"
+                                class="inline-block p-3 bg-[#FF5A5F] hover:bg-[#E04E53] font-medium text-white rounded-md">
+                                Confirm Exchange
+                                </a>
                         {% elif offer.status == 'scheduled' %}
                             <p class="font-medium">Offer status: {{ offer.status }}</p>
                             <p class="font-medium">Proposed meet location: {{ offer.location }}</p>

@@ -1,5 +1,7 @@
 tailwind
 django
 django_browser_reload
+django-allauth==65.18.0
+python-dotenv==1.2.2
 pillow
 django-tailwind
